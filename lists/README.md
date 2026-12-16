@@ -16,6 +16,14 @@ An entry is accepted only with a **public, verifiable basis** written in `basis`
    brokerage or outsourcing of specialists to clients.
 3. **Self-declared name**: the company's own name contains such a term
    (e.g. "… Recruitment", "… IT Outsourcing"). The discovery job finds these automatically.
+4. **Own job listings**: the company's listings state that it recruits for its clients
+   ("Dla naszego klienta … poszukujemy", "for our client we are looking for") or quote its KRAZ
+   number. Cite how many sampled listings say so and the date checked.
+5. **Company-provided directory profiles**: service lines the company declares on Clutch,
+   GoodFirms, DesignRush, The Manifest or LinkedIn (e.g. "80% staff augmentation").
+
+Add a `source` URL wherever possible, so anyone can check the basis. Job listing URLs expire;
+the date in `basis` records when the listing was checked.
 
 Categories (users can switch each one off):
 

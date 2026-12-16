@@ -23,8 +23,11 @@ describe('lists/default.json', () => {
       expect(CATEGORY_IDS).toContain(entry.category);
       expect(entry.name.trim()).toBe(entry.name);
       expect(entry.basis.length).toBeGreaterThanOrEqual(10);
+      if (entry.source !== undefined) expect(entry.source).toMatch(/^https:\/\/\S+$/);
       expect(
-        Object.keys(entry).every((k) => ['id', 'name', 'aliases', 'category', 'basis'].includes(k)),
+        Object.keys(entry).every((k) =>
+          ['id', 'name', 'aliases', 'category', 'basis', 'source'].includes(k),
+        ),
       ).toBe(true);
     }
   });
@@ -48,8 +51,9 @@ describe('lists/default.json', () => {
   });
 
   it('uses neutral language only', () => {
+    // Word starts only: "poszukujemy" contains "oszu", which is fine.
     const banned =
-      /scam|fraud|oszu|janusz|jebal|kurw|chuj|pijawk|leech|parasit|pasożyt|shady|crap|syf|złodzie|thie(f|ves)/i;
+      /\b(?:scam|fraud|oszu|janusz|jebal|kurw|chuj|pijawk|leech|parasit|pasożyt|shady|crap|syf|złodzie|thie(?:f|ves))/i;
     for (const entry of list.entries) {
       expect(`${entry.name} ${entry.basis}`, entry.id).not.toMatch(banned);
     }
