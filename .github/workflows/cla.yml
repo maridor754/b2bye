@@ -1,0 +1,43 @@
+name: CLA
+
+# Every external contribution needs the Contributor License Agreement (CLA.md): the PR body must
+# contain the ticked agreement line from the pull request template. Required check on main.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  # Dispatched by discover.yml for its own pull requests (written by automation, not people).
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  cla:
+    name: Contributor License Agreement
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Check the agreement
+        env:
+          EVENT: ${{ github.event_name }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "Dispatched by repository automation: no external contribution."
+            exit 0
+          fi
+          case "$AUTHOR" in
+            maridor754 | "dependabot[bot]" | "github-actions[bot]")
+              echo "$AUTHOR is the maintainer or a bot: no CLA needed."
+              exit 0
+              ;;
+          esac
+          if printf '%s' "$BODY" | grep -Eiq '^[[:space:]]*[-*][[:space:]]*\[x\][[:space:]]*I have read and agree to the \[?B2Bye Contributor License Agreement'; then
+            echo "CLA accepted by $AUTHOR."
+          else
+            echo "::error title=CLA not accepted::Tick 'I have read and agree to the B2Bye Contributor License Agreement' in the pull request description (see CLA.md), then save the description."
+            exit 1
+          fi

@@ -16,5 +16,11 @@ Thanks for helping. Three kinds of contribution are especially welcome:
 - Use made-up company names in test fixtures.
 - New dependencies are pinned exactly; think twice before adding one.
 
-By contributing you agree that your contribution is licensed under the project's licences
-(PolyForm Noncommercial 1.0.0 for code, CC BY-NC-SA 4.0 for `lists/`).
+## Contributor License Agreement
+
+Before a contribution can be merged, you accept the [Contributor License Agreement](CLA.md) by
+ticking its box in the pull request description (or in the issue form, for list suggestions).
+In short: you keep the copyright in your work and give the maintainer a permanent, unrestricted
+licence to use it, including commercially and under other licences. This keeps the project in
+one hand, so it can stay free for users while the maintainer alone decides about any commercial
+use. A required check (`Contributor License Agreement`) verifies the box.
