@@ -1,0 +1,344 @@
+{
+  "$schema": "./schema.json",
+  "id": "b2bye-default",
+  "version": "2026.12.16",
+  "entries": [
+    {
+      "id": "7n",
+      "name": "7N",
+      "category": "it-contracting",
+      "basis": "IT consultancy placing independent consultants at client projects (self-described)."
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / consulting vendor."
+    },
+    {
+      "id": "adecco",
+      "name": "Adecco",
+      "category": "staffing-agency",
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+    },
+    {
+      "id": "akkodis",
+      "name": "Akkodis",
+      "aliases": ["Modis"],
+      "category": "it-contracting",
+      "basis": "Engineering and IT consultancy / talent services (self-described)."
+    },
+    {
+      "id": "alten",
+      "name": "ALTEN",
+      "category": "it-contracting",
+      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described)."
+    },
+    {
+      "id": "andersen",
+      "name": "Andersen",
+      "aliases": ["Andersen Lab"],
+      "category": "it-services-vendor",
+      "basis": "IT services vendor offering team augmentation (self-described)."
+    },
+    {
+      "id": "antal",
+      "name": "Antal",
+      "aliases": ["Antal International"],
+      "category": "staffing-agency",
+      "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "astek",
+      "name": "ASTEK",
+      "category": "it-contracting",
+      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described)."
+    },
+    {
+      "id": "avenga-agency",
+      "name": "Avenga",
+      "category": "staffing-agency",
+      "basis": "Job listings name the company as \"Agencja Pracy, nr KRAZ: 8448\" (registered employment agency)."
+    },
+    {
+      "id": "b2b-net",
+      "name": "B2B.net",
+      "aliases": ["B2Bnetwork"],
+      "category": "it-contracting",
+      "basis": "IT outsourcing: IT specialists working on client projects (self-described)."
+    },
+    {
+      "id": "capgemini",
+      "name": "Capgemini",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / consulting vendor."
+    },
+    {
+      "id": "cognizant",
+      "name": "Cognizant",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "computer-futures",
+      "name": "Computer Futures",
+      "category": "staffing-agency",
+      "basis": "IT recruitment and contractor staffing brand of SThree (self-described)."
+    },
+    {
+      "id": "connectis",
+      "name": "Connectis",
+      "category": "it-contracting",
+      "basis": "IT outsourcing: matches IT experts to client projects (self-described)."
+    },
+    {
+      "id": "crestt",
+      "name": "Crestt",
+      "category": "it-contracting",
+      "basis": "IT outsourcing and recruitment (self-described on company website)."
+    },
+    {
+      "id": "cyclad",
+      "name": "Cyclad",
+      "category": "it-contracting",
+      "basis": "IT recruitment and outsourcing (self-described on company website)."
+    },
+    {
+      "id": "devire",
+      "name": "Devire",
+      "category": "staffing-agency",
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+    },
+    {
+      "id": "emagine",
+      "name": "emagine",
+      "aliases": ["emagine Consulting"],
+      "category": "it-contracting",
+      "basis": "Consultant brokerage: network of independent IT consultants placed at clients (self-described)."
+    },
+    {
+      "id": "epam",
+      "name": "EPAM Systems",
+      "aliases": ["EPAM"],
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "ework",
+      "name": "Ework Group",
+      "aliases": ["Ework"],
+      "category": "it-contracting",
+      "basis": "Consultant brokerage: supplies independent consultants to clients (self-described)."
+    },
+    {
+      "id": "experis",
+      "name": "Experis",
+      "aliases": ["Experis Manpower Group"],
+      "category": "staffing-agency",
+      "basis": "IT recruitment and contracting brand of ManpowerGroup (self-described)."
+    },
+    {
+      "id": "gi-group",
+      "name": "Gi Group",
+      "category": "staffing-agency",
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+    },
+    {
+      "id": "globallogic",
+      "name": "GlobalLogic",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / engineering outsourcing vendor."
+    },
+    {
+      "id": "grafton",
+      "name": "Grafton Recruitment",
+      "aliases": ["Grafton"],
+      "category": "staffing-agency",
+      "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "harvey-nash",
+      "name": "Harvey Nash",
+      "category": "staffing-agency",
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+    },
+    {
+      "id": "hays",
+      "name": "Hays",
+      "aliases": ["Hays IT"],
+      "category": "staffing-agency",
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+    },
+    {
+      "id": "hcltech",
+      "name": "HCLTech",
+      "aliases": ["HCL Technologies"],
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "hrk",
+      "name": "HRK",
+      "aliases": ["HRK ICT"],
+      "category": "staffing-agency",
+      "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "inergy",
+      "name": "Inergy",
+      "category": "it-contracting",
+      "basis": "IT outsourcing and recruitment (self-described on company website)."
+    },
+    {
+      "id": "infoplus-technologies",
+      "name": "Infoplus Technologies",
+      "category": "it-contracting",
+      "basis": "IT staffing and consulting (self-described on company website)."
+    },
+    {
+      "id": "infosys",
+      "name": "Infosys",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "it-kontrakt",
+      "name": "IT Kontrakt",
+      "category": "it-contracting",
+      "basis": "IT outsourcing / contracting (self-described on company website)."
+    },
+    {
+      "id": "itds",
+      "name": "ITDS",
+      "category": "it-contracting",
+      "basis": "IT outsourcing / specialists for client projects (self-described on company website)."
+    },
+    {
+      "id": "jit-team",
+      "name": "Jit Team",
+      "category": "it-contracting",
+      "basis": "IT outsourcing / team augmentation (self-described on company website)."
+    },
+    {
+      "id": "link-group",
+      "name": "Link Group",
+      "category": "it-contracting",
+      "basis": "IT outsourcing company (self-described)."
+    },
+    {
+      "id": "luxoft",
+      "name": "Luxoft",
+      "aliases": ["Luxoft DXC"],
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor (part of DXC Technology)."
+    },
+    {
+      "id": "manpowergroup",
+      "name": "ManpowerGroup",
+      "aliases": ["Manpower"],
+      "category": "staffing-agency",
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+    },
+    {
+      "id": "michael-page",
+      "name": "Michael Page",
+      "aliases": ["PageGroup", "Page Personnel"],
+      "category": "staffing-agency",
+      "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "mindbox",
+      "name": "Mindbox",
+      "category": "it-contracting",
+      "basis": "IT outsourcing / talent network giving clients access to specialists (self-described)."
+    },
+    {
+      "id": "next-technology-professionals",
+      "name": "Next Technology Professionals",
+      "aliases": ["NTP"],
+      "category": "staffing-agency",
+      "basis": "IT recruitment and outsourcing company (self-described on company website)."
+    },
+    {
+      "id": "ntt-data",
+      "name": "NTT DATA",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / consulting vendor."
+    },
+    {
+      "id": "prodata-consult",
+      "name": "ProData Consult",
+      "category": "it-contracting",
+      "basis": "IT consultant brokerage (self-described on company website)."
+    },
+    {
+      "id": "randstad",
+      "name": "Randstad",
+      "category": "staffing-agency",
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+    },
+    {
+      "id": "rits",
+      "name": "RITS",
+      "aliases": ["RITS Professional Services"],
+      "category": "it-contracting",
+      "basis": "IT outsourcing / professional services (self-described on company website)."
+    },
+    {
+      "id": "robert-walters",
+      "name": "Robert Walters",
+      "category": "staffing-agency",
+      "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "scalo",
+      "name": "Scalo",
+      "aliases": ["NBC IT Outsourcing"],
+      "category": "it-contracting",
+      "basis": "IT outsourcing / team augmentation; formerly NBC IT Outsourcing (self-described)."
+    },
+    {
+      "id": "sii",
+      "name": "Sii",
+      "category": "it-contracting",
+      "basis": "IT and engineering consulting & outsourcing services (self-described on company website)."
+    },
+    {
+      "id": "softserve",
+      "name": "SoftServe",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "square-one-resources",
+      "name": "Square One Resources",
+      "category": "staffing-agency",
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+    },
+    {
+      "id": "tcs",
+      "name": "Tata Consultancy Services",
+      "aliases": ["TCS"],
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "teamquest",
+      "name": "TeamQuest",
+      "category": "it-contracting",
+      "basis": "IT outsourcing / staff augmentation (self-described on company website)."
+    },
+    {
+      "id": "upvanta",
+      "name": "Upvanta",
+      "category": "it-contracting",
+      "basis": "IT outsourcing and recruitment (self-described on company website)."
+    },
+    {
+      "id": "wipro",
+      "name": "Wipro",
+      "category": "it-services-vendor",
+      "basis": "Global IT services / outsourcing vendor."
+    }
+  ]
+}

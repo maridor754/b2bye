@@ -1,0 +1,9 @@
+.output
+.wxt
+node_modules
+package-lock.json
+LICENSE.md
+lists/LICENSE.md
+coverage
+test-results
+playwright-report

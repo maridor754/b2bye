@@ -1,0 +1,61 @@
+name: Discover companies
+
+# Weekly: scan the boards for companies that declare themselves as agencies / outsourcers
+# and open a pull request that adds them to lists/default.json. Never merged automatically:
+# publishing a company in the list needs a human review.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover and propose
+    if: github.repository == 'maridor754/b2bye'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx tsx scripts/discover.ts
+      - name: Validate the updated list
+        run: npx vitest run tests/unit/default-list.test.ts
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- lists/default.json; then
+            echo "No new companies found." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="discovery/$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add lists/default.json
+          git commit -m "lists: add companies found by discovery ($(date -u +%F))"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --label list-update \
+            --title "lists: companies found by discovery ($(date -u +%F))" --body-file lists/discovery-report.md
+          # PRs opened with GITHUB_TOKEN do not trigger workflows; dispatch CI so required checks run.
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          cat lists/discovery-report.md >> "$GITHUB_STEP_SUMMARY"

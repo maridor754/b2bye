@@ -1,0 +1,21 @@
+name: Bug
+description: Something does not work, e.g. offers are not hidden on a board.
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+  - type: input
+    id: versions
+    attributes:
+      label: B2Bye version and browser
+      placeholder: 0.1.0, Firefox 146
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true

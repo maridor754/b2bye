@@ -1,0 +1,32 @@
+name: Live canary
+
+# Daily check against the real job boards: does every adapter still find offers?
+# Fails (and GitHub notifies the maintainer) when a board changed its markup.
+on:
+  schedule:
+    - cron: '3 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  canary:
+    name: Adapters vs live boards
+    if: github.repository == 'maridor754/b2bye'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live

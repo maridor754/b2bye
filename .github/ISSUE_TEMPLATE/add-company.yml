@@ -1,0 +1,31 @@
+name: Add a company to the default list
+description: Suggest a staffing agency, body-leasing or IT contracting company.
+title: 'Add company: '
+labels: [list-update]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only public, verifiable facts. Please read the
+        [inclusion policy](https://github.com/maridor754/b2bye/blob/main/lists/README.md) first.
+        Personal experiences and opinions can't be used as a basis.
+  - type: input
+    id: company
+    attributes:
+      label: Company name (and other names it posts under)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [staffing-agency, it-contracting, it-services-vendor]
+    validations:
+      required: true
+  - type: textarea
+    id: basis
+    attributes:
+      label: Public basis
+      description: KRAZ number, or a link to the company's own page describing its staffing / outsourcing service.
+    validations:
+      required: true

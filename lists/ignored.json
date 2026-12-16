@@ -1,0 +1,4 @@
+{
+  "$comment": "Companies the discovery job must not propose again (reviewed false positives). Keep sorted by name.",
+  "entries": []
+}

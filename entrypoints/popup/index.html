@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B2Bye</title>
+    <link rel="stylesheet" href="../../src/core/ui/theme.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="receipt">
+      <header class="head">
+        <span class="stamp" id="mark">B2Bye</span>
+        <label class="switch">
+          <span class="visually-hidden" data-i18n="popup.toggleLabel"></span>
+          <input type="checkbox" id="global-toggle" />
+        </label>
+      </header>
+      <p class="tagline muted" data-i18n="app.tagline"></p>
+
+      <section id="page" aria-live="polite"></section>
+
+      <hr class="cut" />
+      <div class="line">
+        <span data-i18n="popup.lifetime"></span><span class="dots"></span
+        ><span class="value" id="lifetime">0</span>
+      </div>
+      <hr class="cut" />
+
+      <form id="add-form" class="add">
+        <label class="eyebrow" for="add-input" data-i18n="popup.addLabel"></label>
+        <div class="add-row">
+          <input
+            id="add-input"
+            class="input"
+            autocomplete="off"
+            data-i18n-placeholder="popup.addPlaceholder"
+          />
+          <button class="btn primary" type="submit" data-i18n="common.add"></button>
+        </div>
+      </form>
+
+      <footer class="foot">
+        <button
+          class="btn ghost"
+          id="open-options"
+          type="button"
+          data-i18n="common.settings"
+        ></button>
+        <div class="langs" id="langs"></div>
+      </footer>
+    </main>
+    <div class="tear" aria-hidden="true"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/maridor754/b2bye/lists/schema.json",
+  "title": "B2Bye company list",
+  "type": "object",
+  "required": ["id", "version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^\\d{4}\\.\\d{1,2}\\.\\d{1,2}$" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "basis"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "category": { "enum": ["staffing-agency", "it-contracting", "it-services-vendor"] },
+          "basis": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}

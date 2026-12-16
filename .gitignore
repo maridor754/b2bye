@@ -1,0 +1,12 @@
+node_modules
+.output
+.wxt
+dist
+*.log
+.env
+.env.*
+web-ext-artifacts
+coverage
+test-results
+playwright-report
+lists/discovery-report.md

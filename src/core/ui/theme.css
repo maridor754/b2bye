@@ -1,0 +1,229 @@
+/*
+ * B2Bye look: a till receipt with a rubber stamp. Paper, ink, one red.
+ * Shared by the popup and the options page.
+ */
+:root {
+  --paper: #fbf7ee;
+  --paper-2: #f3ecdc;
+  --ink: #1b1b1b;
+  --ink-2: #5b564d;
+  --rule: #cfc5b0;
+  --stamp: #b3261e;
+  --stamp-soft: #f6dcd5;
+  --ok: #2f6b3a;
+  --mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1a17;
+    --paper-2: #26231f;
+    --ink: #f1ead9;
+    --ink-2: #b2aa98;
+    --rule: #4a443b;
+    --stamp: #ff7a66;
+    --stamp-soft: #3d221d;
+    --ok: #8fd19e;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 var(--sans);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+/* The rubber stamp wordmark */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border: 2.5px solid var(--stamp);
+  border-radius: 4px;
+  color: var(--stamp);
+  font: 800 18px/1 var(--mono);
+  letter-spacing: 0.04em;
+  transform: rotate(-4deg);
+  text-transform: uppercase;
+  mask-image: radial-gradient(circle at 30% 40%, #000 60%, rgb(0 0 0 / 0.82) 100%);
+}
+
+.eyebrow {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Dotted receipt lines: label ........ value */
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--mono);
+}
+.line::after {
+  content: none;
+}
+.line .dots {
+  flex: 1;
+  border-bottom: 2px dotted var(--rule);
+  transform: translateY(-4px);
+  min-width: 16px;
+}
+.line .value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tear {
+  height: 10px;
+  background:
+    linear-gradient(-45deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x,
+    linear-gradient(45deg, var(--paper) 5px, transparent 0) 0 0 / 10px 10px repeat-x;
+  background-color: var(--paper-2);
+}
+
+hr.cut {
+  border: 0;
+  border-top: 2px dashed var(--rule);
+  margin: 14px 0;
+}
+
+.btn {
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn.primary {
+  border-color: var(--stamp);
+  background: var(--stamp);
+  color: var(--paper);
+}
+.btn.primary:hover {
+  filter: brightness(1.1);
+}
+.btn.ghost {
+  border-color: transparent;
+  padding: 4px 6px;
+  color: var(--ink-2);
+}
+.btn.ghost:hover {
+  background: var(--stamp-soft);
+  color: var(--stamp);
+}
+
+.input {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: transparent;
+  padding: 6px 2px;
+  font-family: var(--mono);
+}
+.input:focus {
+  outline: none;
+  border-bottom-color: var(--stamp);
+}
+
+.chip {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font: 600 10px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* Switch built on a checkbox */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font: 700 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.switch input {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 1.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.15s;
+}
+.switch input:checked {
+  background: var(--stamp);
+  border-color: var(--stamp);
+}
+.switch input:checked::before {
+  background: var(--paper);
+  transform: translateX(16px);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

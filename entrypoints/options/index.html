@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B2Bye</title>
+    <meta name="manifest.open_in_tab" content="true" />
+    <link rel="stylesheet" href="../../src/core/ui/theme.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="side">
+        <span class="stamp">B2Bye</span>
+        <p class="muted tagline" data-i18n="app.tagline"></p>
+        <nav aria-label="Sections">
+          <a href="#lists" data-i18n="options.nav.lists"></a>
+          <a href="#defaults" data-i18n="options.nav.defaults"></a>
+          <a href="#settings" data-i18n="options.nav.settings"></a>
+          <a href="#backup" data-i18n="options.nav.backup"></a>
+          <a href="#about" data-i18n="options.nav.about"></a>
+        </nav>
+      </aside>
+
+      <main class="sheet">
+        <section id="lists" class="panel">
+          <h1 data-i18n="options.nav.lists"></h1>
+          <div class="two">
+            <div id="blocked-panel"></div>
+            <div id="allowed-panel"></div>
+          </div>
+        </section>
+
+        <section id="defaults" class="panel">
+          <h1 data-i18n="options.nav.defaults"></h1>
+          <p class="muted" data-i18n="options.defaults.desc"></p>
+          <div id="categories" class="categories"></div>
+          <input
+            id="default-search"
+            class="input search"
+            type="search"
+            data-i18n-placeholder="common.search"
+          />
+          <div id="default-entries" class="entries"></div>
+          <p>
+            <a
+              id="correction-link"
+              href="https://github.com/maridor754/b2bye/issues/new?template=list-correction.yml"
+              target="_blank"
+              rel="noopener"
+              data-i18n="options.defaults.correction"
+            ></a>
+          </p>
+        </section>
+
+        <section id="settings" class="panel">
+          <h1 data-i18n="options.nav.settings"></h1>
+          <div class="field">
+            <label for="language" class="eyebrow" data-i18n="options.settings.language"></label>
+            <select id="language" class="input"></select>
+          </div>
+          <label class="switch row"
+            ><input type="checkbox" id="bye-button" /><span
+              data-i18n="options.settings.byeButton"
+            ></span
+          ></label>
+          <label class="switch row"
+            ><input type="checkbox" id="agency-markers" /><span
+              data-i18n="options.settings.agencyMarkers"
+            ></span
+          ></label>
+          <h2 class="eyebrow" data-i18n="options.settings.sites"></h2>
+          <div id="sites" class="sites"></div>
+        </section>
+
+        <section id="backup" class="panel">
+          <h1 data-i18n="options.nav.backup"></h1>
+          <p class="muted" data-i18n="options.backup.desc"></p>
+          <div class="actions">
+            <button
+              class="btn"
+              id="export"
+              type="button"
+              data-i18n="options.backup.export"
+            ></button>
+            <label class="btn" for="import-file" data-i18n="options.backup.import"></label>
+            <input
+              id="import-file"
+              class="visually-hidden"
+              type="file"
+              accept="application/json,.json"
+            />
+          </div>
+          <p id="backup-status" role="status" class="muted"></p>
+        </section>
+
+        <section id="about" class="panel">
+          <h1 data-i18n="options.nav.about"></h1>
+          <p id="version" class="eyebrow"></p>
+          <p data-i18n="options.about.privacy"></p>
+          <p data-i18n="options.about.license"></p>
+          <p>
+            <a
+              href="https://github.com/maridor754/b2bye"
+              target="_blank"
+              rel="noopener"
+              data-i18n="options.about.source"
+            ></a>
+          </p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

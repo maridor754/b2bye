@@ -1,0 +1,31 @@
+name: List correction or removal
+description: A company is listed by mistake, in the wrong category, or its basis no longer holds.
+title: 'List correction: '
+labels: [list-correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        B2Bye's list describes business models companies publicly state about themselves
+        (see [inclusion policy](https://github.com/maridor754/b2bye/blob/main/lists/README.md)).
+        If an entry is wrong, we fix or remove it. Companies are welcome to file this form themselves.
+  - type: input
+    id: company
+    attributes:
+      label: Company as shown in the list
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Requested change
+      options: [Remove the entry, Change the category, Fix the name or aliases, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and public sources
+      description: e.g. "We are not registered in KRAZ and hire only for our own products", with links.
+    validations:
+      required: true

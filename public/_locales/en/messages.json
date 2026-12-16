@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "B2Bye",
+    "description": "Extension name. Do not translate."
+  },
+  "extDescription": {
+    "message": "Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on Polish IT job boards.",
+    "description": "Store and manifest description."
+  }
+}

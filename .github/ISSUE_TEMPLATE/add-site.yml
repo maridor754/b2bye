@@ -1,0 +1,17 @@
+name: Support another job board
+description: Ask for (or offer to build) an adapter for another job board or aggregator.
+title: 'Board: '
+labels: [new-site]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Listing page URL
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to build the adapter myself (see docs/ADDING_A_SITE.md)

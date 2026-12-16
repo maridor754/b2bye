@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "B2Bye",
+    "description": "Nazwa rozszerzenia. Nie tłumaczyć."
+  },
+  "extDescription": {
+    "message": "Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych na polskich portalach z ofertami IT.",
+    "description": "Opis w sklepie i manifeście."
+  }
+}
