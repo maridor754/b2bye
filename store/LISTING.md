@@ -32,7 +32,7 @@ Hide job offers from body-leasing firms, IT contracting brokers and staffing age
 ```text
 B2Bye removes job offers posted by body-leasing firms, IT contracting brokers and staffing agencies from job boards, so you only see companies that hire for themselves.
 
-Supported today: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl and the czyjesteldorado.pl aggregator. More boards, including international ones, are on the way: each board is a small adapter, and requests are welcome on GitHub.
+Supported today: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl, the czyjesteldorado.pl aggregator and LinkedIn job lists. More boards, including international ones, are on the way: each board is a small adapter, and requests are welcome on GitHub.
 
 • Offers are removed completely: no greyed-out cards, no gaps.
 • A "bye" stamp on every offer hides all offers from that company on every board, with Undo.
@@ -61,7 +61,7 @@ Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji r
 ```text
 B2Bye usuwa z portali z ofertami pracy ogłoszenia firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych, żebyś widział tylko firmy, które zatrudniają dla siebie.
 
-Obecnie obsługiwane: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl oraz agregator czyjesteldorado.pl. Kolejne portale, także zagraniczne, są w drodze: każdy to mały adapter, a prośby o nowe portale można zgłaszać na GitHubie.
+Obecnie obsługiwane: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl, agregator czyjesteldorado.pl oraz listy ofert na LinkedInie. Kolejne portale, także zagraniczne, są w drodze: każdy to mały adapter, a prośby o nowe portale można zgłaszać na GitHubie.
 
 • Oferty znikają całkowicie: bez wyszarzonych kart i pustych miejsc.
 • Pieczątka „bye” na każdej ofercie ukrywa wszystkie oferty tej firmy na każdym portalu, z opcją Cofnij.
