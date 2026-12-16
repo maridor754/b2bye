@@ -15,7 +15,7 @@ fictional companies.
 | AMO licence              | Other / custom: "PolyForm Noncommercial 1.0.0", text from `LICENSE.md`                                                                             |
 | AMO tags                 | jobs, job board, recruitment, filter, privacy                                                                                                      |
 | Edge category            | Productivity                                                                                                                                       |
-| Edge search terms        | job board, body leasing, B2B, recruitment, IT jobs, justjoin, nofluffjobs                                                                          |
+| Edge search terms        | body leasing, job board filter, IT jobs, B2B contract, recruitment agency, justjoin, linkedin jobs                                                 |
 | Chrome category          | Productivity → Tools                                                                                                                               |
 | Images                   | `logo-300.png` (Edge logo), `<locale>/screenshot-1..4.png` (1280×800), `<locale>/promo-small.png` (440×280), `<locale>/promo-large.png` (1400×560) |
 
@@ -112,5 +112,5 @@ The extension is built with WXT (Vite). The uploaded sources zip rebuilds the ex
     # output: .output/firefox-mv3/ and .output/b2bye-<version>-firefox.zip
 
 No remote code, no network requests, no obfuscation. Permissions: "storage" and content scripts on
-the five supported job boards. To test: open https://justjoin.it, hover an offer, press the "bye"
+the six supported job boards. To test: open https://justjoin.it, hover an offer, press the "bye"
 stamp; all offers from that company disappear and the popup lists them.
