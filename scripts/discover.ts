@@ -29,10 +29,12 @@ for (const site of SITES.all()) {
   scanned[site.id] = 0;
   for (const url of site.discoveryUrls) {
     try {
-      const offers = await renderOffers(browser, site, url);
+      const { offers, status, pageTitle, blocked } = await renderOffers(browser, site, url);
       scanned[site.id] = (scanned[site.id] ?? 0) + offers.length;
       observations.push(...offers.map((o) => ({ site: site.id, company: o.company })));
-      console.log(`${site.id} ${url}: ${offers.length} offers`);
+      const note = blocked ? ` [blocked: HTTP ${status}, "${pageTitle}"]` : '';
+      if (blocked) console.log(`::warning title=${site.id} blocked discovery::${url}`);
+      console.log(`${site.id} ${url}: ${offers.length} offers${note}`);
     } catch (error) {
       console.warn(`${site.id} ${url}: skipped (${(error as Error).message.split('\n')[0]})`);
     }
