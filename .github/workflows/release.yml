@@ -30,7 +30,7 @@ jobs:
     name: Plan release
     # Manual runs only from main: the stores environment accepts nothing else anyway.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
@@ -59,7 +59,7 @@ jobs:
     name: Build packages
     needs: plan
     if: needs.plan.outputs.release == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       id-token: write
@@ -103,7 +103,7 @@ jobs:
   github-release:
     name: GitHub release
     needs: [plan, build]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     env:
@@ -127,7 +127,7 @@ jobs:
     name: Signed Firefox XPI for GitHub (self-hosted)
     needs: [plan, github-release]
     if: vars.SIGN_FIREFOX_XPI == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: stores
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -170,7 +170,7 @@ jobs:
     name: Publish to Firefox Add-ons
     needs: [plan, build]
     if: vars.PUBLISH_FIREFOX == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: stores
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -206,7 +206,7 @@ jobs:
     name: Publish to Microsoft Edge Add-ons
     needs: [plan, build]
     if: vars.PUBLISH_EDGE == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: stores
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -239,7 +239,7 @@ jobs:
     name: Publish to Chrome Web Store
     needs: [plan, build]
     if: vars.PUBLISH_CHROME == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: stores
     env:
       VERSION: ${{ needs.plan.outputs.version }}

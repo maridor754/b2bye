@@ -11,7 +11,9 @@
   release reads the PR title from the squash commit.
 - **`stores` environment**: deployment branch `main`, no required reviewers (merging is the
   approval).
-- **Allow auto-merge** (Dependabot PRs merge themselves once every required check is green).
+- **Allow auto-merge** (Dependabot patch and minor PRs merge themselves once every required
+  check is green; majors wait for a review). Runners are pinned to `ubuntu-24.04`: move to the
+  next LTS by hand.
 - **Actions → Workflow permissions**: read-only default, _Allow GitHub Actions to create and
   approve pull requests_ on (the discovery job opens PRs).
 - **Dependabot alerts and security updates** on; **private vulnerability reporting** on.
