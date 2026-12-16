@@ -13,7 +13,12 @@
       "id": "accenture",
       "name": "Accenture",
       "category": "it-services-vendor",
-      "basis": "Global IT services / consulting vendor."
+      "basis": "Global IT services / consulting vendor.",
+      "aliases": [
+        "Accenture Song",
+        "Accenture Strategy & Consulting",
+        "Accenture Intelligent Consulting Hub Europe"
+      ]
     },
     {
       "id": "adecco",
@@ -44,9 +49,16 @@
     {
       "id": "antal",
       "name": "Antal",
-      "aliases": ["Antal International"],
+      "aliases": ["Antal International", "Antal SSC/BPO"],
       "category": "staffing-agency",
       "basis": "Recruitment / staffing agency (self-described on company website)."
+    },
+    {
+      "id": "apreel",
+      "name": "apreel",
+      "category": "it-services-vendor",
+      "basis": "Software development outsourcing company; client reviews on Clutch describe body leasing and staff augmentation engagements.",
+      "source": "https://clutch.co/profile/apreel"
     },
     {
       "id": "astek",
@@ -72,6 +84,13 @@
       "name": "Capgemini",
       "category": "it-services-vendor",
       "basis": "Global IT services / consulting vendor."
+    },
+    {
+      "id": "codetalent",
+      "name": "CodeTalent",
+      "category": "it-contracting",
+      "basis": "Describes itself as a technology outsourcing partner; its website is titled \"Rekrutacje IT\" (IT recruitment).",
+      "source": "https://justjoin.it/brands/story/codetalent"
     },
     {
       "id": "cognizant",
@@ -104,10 +123,24 @@
       "basis": "IT recruitment and outsourcing (self-described on company website)."
     },
     {
+      "id": "dev4hire",
+      "name": "Dev4Hire",
+      "category": "it-contracting",
+      "basis": "The company name states that it provides developers for hire (self-declared name)."
+    },
+    {
       "id": "devire",
       "name": "Devire",
       "category": "staffing-agency",
       "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+    },
+    {
+      "id": "edge-one-solutions",
+      "name": "Edge One Solutions",
+      "aliases": ["Edge1s"],
+      "category": "it-contracting",
+      "basis": "IT outsourcing, staff augmentation and dedicated development teams (self-described).",
+      "source": "https://edge1s.com/"
     },
     {
       "id": "emagine",
@@ -160,7 +193,8 @@
       "id": "harvey-nash",
       "name": "Harvey Nash",
       "category": "staffing-agency",
-      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website).",
+      "aliases": ["Harvey Nash Technology"]
     },
     {
       "id": "hays",
@@ -184,6 +218,13 @@
       "basis": "Recruitment / staffing agency (self-described on company website)."
     },
     {
+      "id": "in4ge",
+      "name": "in4ge",
+      "category": "it-contracting",
+      "basis": "Its job listings recruit for clients (\"Dla naszego klienta z sektora finansowego poszukujemy…\"), 3 of 3 sampled listings, checked 2026-12-16.",
+      "source": "https://justjoin.it/job-offer/in4ge-sp-z-o-o--expert-treasury-integration-warszawa-erp"
+    },
+    {
       "id": "inergy",
       "name": "Inergy",
       "category": "it-contracting",
@@ -202,6 +243,14 @@
       "basis": "Global IT services / outsourcing vendor."
     },
     {
+      "id": "it-connect",
+      "name": "IT Connect",
+      "aliases": ["ITConnect"],
+      "category": "it-contracting",
+      "basis": "Outsourcing and recruitment company providing consultants for short- and long-term client projects (self-described).",
+      "source": "https://itconnect.pl/"
+    },
+    {
       "id": "it-kontrakt",
       "name": "IT Kontrakt",
       "category": "it-contracting",
@@ -214,10 +263,24 @@
       "basis": "IT outsourcing / specialists for client projects (self-described on company website)."
     },
     {
+      "id": "itfs",
+      "name": "ITFS",
+      "category": "it-contracting",
+      "basis": "IT outsourcing, IT staff outsourcing and recruitment of IT specialists (company profiles on LinkedIn and DesignRush).",
+      "source": "https://www.designrush.com/agency/profile/itfs"
+    },
+    {
       "id": "jit-team",
       "name": "Jit Team",
       "category": "it-contracting",
       "basis": "IT outsourcing / team augmentation (self-described on company website)."
+    },
+    {
+      "id": "kubo",
+      "name": "KUBO",
+      "category": "it-contracting",
+      "basis": "Recruitment, IT and engineering outsourcing, and team leasing (self-described).",
+      "source": "https://spcc.pl/?p=37238"
     },
     {
       "id": "link-group",
@@ -253,6 +316,20 @@
       "basis": "IT outsourcing / talent network giving clients access to specialists (self-described)."
     },
     {
+      "id": "moondigo",
+      "name": "Moondigo",
+      "category": "it-contracting",
+      "basis": "IT outsourcing and nearshoring, including leasing of IT leaders (\"Lease a leader\") (self-described).",
+      "source": "https://moondigo.com/"
+    },
+    {
+      "id": "nexio-management",
+      "name": "Nexio Management",
+      "category": "it-contracting",
+      "basis": "IT managed services and IT staff augmentation company (company profile on The Manifest).",
+      "source": "https://themanifest.com/company/nexio-management"
+    },
+    {
       "id": "next-technology-professionals",
       "name": "Next Technology Professionals",
       "aliases": ["NTP"],
@@ -264,6 +341,20 @@
       "name": "NTT DATA",
       "category": "it-services-vendor",
       "basis": "Global IT services / consulting vendor."
+    },
+    {
+      "id": "optiveum",
+      "name": "Optiveum",
+      "category": "it-contracting",
+      "basis": "IT recruitment and outsourcing consultancy; about 80% of its IT services are staff augmentation (company profile on GoodFirms).",
+      "source": "https://www.goodfirms.co/company/optiveum"
+    },
+    {
+      "id": "p-and-p-solutions",
+      "name": "P&P Solutions",
+      "category": "it-contracting",
+      "basis": "Staff augmentation (team extension, body leasing / team leasing) and HR outsourcing (company profiles on Clutch and DesignRush).",
+      "source": "https://clutch.co/profile/pp-solutions-sp-z-oo"
     },
     {
       "id": "prodata-consult",
@@ -310,6 +401,13 @@
       "basis": "Global IT services / outsourcing vendor."
     },
     {
+      "id": "softwarely",
+      "name": "Softwarely",
+      "category": "it-contracting",
+      "basis": "Offers a \"Body Leasing\" service: specialists contracted through the company and billed by hours worked (self-described).",
+      "source": "https://softwarely.pl/"
+    },
+    {
       "id": "square-one-resources",
       "name": "Square One Resources",
       "category": "staffing-agency",
@@ -318,15 +416,29 @@
     {
       "id": "tcs",
       "name": "Tata Consultancy Services",
-      "aliases": ["TCS"],
+      "aliases": ["TCS", "TATA CONSULTANCY SERVICES LIMITED S.A. ODDZIAŁ W POLSCE"],
       "category": "it-services-vendor",
       "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "team-connect",
+      "name": "Team Connect",
+      "category": "it-contracting",
+      "basis": "Its job listings recruit for clients (\"Dla jednego z naszych klientów z branży bankowej poszukujemy…\"), 2 of 3 sampled listings, checked 2026-12-16.",
+      "source": "https://justjoin.it/job-offer/team-connect-full-stack-developer-net-angular--wroclaw-net"
     },
     {
       "id": "teamquest",
       "name": "TeamQuest",
       "category": "it-contracting",
       "basis": "IT outsourcing / staff augmentation (self-described on company website)."
+    },
+    {
+      "id": "tqlo",
+      "name": "TQLO",
+      "category": "staffing-agency",
+      "basis": "Its job listings state \"Agencja Zatrudnienia (nr KRAZ 33580)\", checked 2026-12-16.",
+      "source": "https://justjoin.it/job-offer/tqlo-sp-z-o-o--devops-engineer-aws-warszawa-devops-8f48745a"
     },
     {
       "id": "upvanta",
@@ -339,6 +451,14 @@
       "name": "Wipro",
       "category": "it-services-vendor",
       "basis": "Global IT services / outsourcing vendor."
+    },
+    {
+      "id": "your-iteams",
+      "name": "Your ITeams",
+      "aliases": ["YourITeams"],
+      "category": "it-contracting",
+      "basis": "IT outsourcing and \"Team as a Service\": supplies IT experts who join the client's team (self-described).",
+      "source": "https://youriteams.com/"
     }
   ]
 }

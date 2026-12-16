@@ -32,6 +32,8 @@ export interface ListEntry {
   readonly category: CategoryId;
   /** Public, verifiable basis for the categorisation (neutral wording). */
   readonly basis: string;
+  /** Where the basis can be checked (a URL). */
+  readonly source?: string;
 }
 
 export interface CompanyList {
