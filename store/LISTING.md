@@ -10,7 +10,7 @@ fictional companies.
 | Homepage                 | https://github.com/maridor754/b2bye                                                                                                                |
 | Support site             | https://github.com/maridor754/b2bye/issues                                                                                                         |
 | Privacy policy           | https://github.com/maridor754/b2bye/blob/main/PRIVACY.md                                                                                           |
-| AMO categories (Firefox) | Search Tools, Other                                                                                                                                |
+| AMO categories (Firefox) | Search Tools                                                                                                                                       |
 | AMO categories (Android) | Other                                                                                                                                              |
 | AMO licence              | Other / custom: "PolyForm Noncommercial 1.0.0", text from `LICENSE.md`                                                                             |
 | AMO tags                 | jobs, job board, recruitment, filter, privacy                                                                                                      |
