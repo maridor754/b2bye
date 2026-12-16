@@ -36,6 +36,13 @@ const BOARDS = [
     card: '[data-offer-id]',
     title: 'Go Engineer',
   },
+  {
+    id: 'linkedin',
+    origin: 'https://www.linkedin.com',
+    path: '/jobs/search/',
+    card: 'li[data-occludable-job-id]',
+    title: 'Rust Engineer',
+  },
 ] as const;
 
 for (const board of BOARDS) {

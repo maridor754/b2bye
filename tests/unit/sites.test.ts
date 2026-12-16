@@ -63,6 +63,19 @@ const EXPECTED: Record<string, Expectation> = {
       { company: 'Product Co', title: 'Go Engineer', urlIncludes: '/praca/1002' },
     ],
   },
+  linkedin: {
+    cards: 5, // includes one emptied (off-screen) list item
+    offers: [
+      {
+        company: 'Acme Staffing',
+        title: 'Senior Java Developer',
+        urlIncludes: '/jobs/view/1000000001',
+      },
+      { company: 'Product Co', title: 'Rust Engineer', urlIncludes: '/jobs/view/1000000003' },
+      { company: 'Body Lease', title: 'QA Engineer', urlIncludes: '/jobs/view/1000000004' },
+      { company: 'Product Co', title: 'Go Engineer', urlIncludes: '/jobs/view/go-engineer' },
+    ],
+  },
 };
 
 describe.each(SITES.all().map((site) => [site.id, site] as const))('%s adapter', (id, site) => {
@@ -90,6 +103,35 @@ describe.each(SITES.all().map((site) => [site.id, site] as const))('%s adapter',
       expect(siteForHost(host)?.id).toBe(id);
       expect(siteForHost(`www.${host}`)?.id).toBe(id);
     }
+  });
+});
+
+describe('linkedin adapter', () => {
+  const li = SITES.get('linkedin')!;
+
+  it('hides the list item around a bare card, and the virtualised item itself', () => {
+    loadFixture('linkedin');
+    const [search, , , bare, guest] = li.findCards(document);
+    expect(li.hideTarget(search!)).toBe(search);
+    expect(li.hideTarget(bare!).matches('li.discovery-templates-entity-item')).toBe(true);
+    expect(li.hideTarget(guest!)).toBe(guest);
+  });
+
+  it('never hides a list that holds several cards', () => {
+    const html = `<ul><li>
+      <div class="job-card-container" data-job-id="1"><div class="artdeco-entity-lockup__subtitle">A</div></div>
+      <div class="job-card-container" data-job-id="2"><div class="artdeco-entity-lockup__subtitle">B</div></div>
+    </li></ul>`;
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    document.body.replaceChildren(...parsed.body.childNodes);
+    const cards = li.findCards(document);
+    expect(cards).toHaveLength(2);
+    expect(li.hideTarget(cards[0]!)).toBe(cards[0]);
+  });
+
+  it('runs on every LinkedIn subdomain, with no automated discovery', () => {
+    expect(siteForHost('pl.linkedin.com')?.id).toBe('linkedin');
+    expect(li.discoveryUrls).toEqual([]);
   });
 });
 
