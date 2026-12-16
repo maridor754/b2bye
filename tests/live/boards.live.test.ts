@@ -12,10 +12,7 @@ beforeAll(async () => {
 });
 afterAll(() => browser.close());
 
-// Boards without discovery URLs (LinkedIn) are never visited by automation.
-const VISITED = SITES.all().filter((s) => s.discoveryUrls.length > 0);
-
-describe.each(VISITED.map((s) => [s.id, s] as const))('%s (live)', (_id, site) => {
+describe.each(SITES.all().map((s) => [s.id, s] as const))('%s (live)', (_id, site) => {
   it('finds offers with company names on the first listing page', async (ctx) => {
     const { offers, status, pageTitle, blocked } = await renderOffers(
       browser,

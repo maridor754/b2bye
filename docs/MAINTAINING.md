@@ -19,7 +19,3 @@
 | `canary.yml`                  | daily   | a board changed markup: update the adapter selectors and the fixture         |
 | `discover.yml`                | Mondays | review the PR: merge good rows, move false positives to `lists/ignored.json` |
 | `codeql.yml`, `scorecard.yml` | weekly  | read the Security tab                                                        |
-
-LinkedIn has no `discoveryUrls`, so neither the canary nor discovery ever visits it (its terms
-forbid automated access). When LinkedIn changes its markup, users notice first: fix the selectors
-in `src/sites/linkedin.ts` and the fixture from a page saved by hand in a signed-in browser.
