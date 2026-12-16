@@ -1,7 +1,7 @@
 {
   "name": "b2bye",
   "description": "Wave bye to job offers from body-leasing firms, IT contracting brokers and staffing agencies on job boards.",
-  "version": "0.2.0",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",

@@ -32,14 +32,13 @@ staffing agencies, so you only see companies that hire for themselves.</p>
 
 ## Supported boards
 
-| Board                                            | Notes                                                           |
-| ------------------------------------------------ | --------------------------------------------------------------- |
-| [justjoin.it](https://justjoin.it)               |                                                                 |
-| [nofluffjobs.com](https://nofluffjobs.com)       | also detects "Agencja Pracy, nr KRAZ" in company names          |
-| [theprotocol.it](https://theprotocol.it)         |                                                                 |
-| [bulldogjob.pl](https://bulldogjob.pl)           |                                                                 |
-| [czyjesteldorado.pl](https://czyjesteldorado.pl) | aggregator: covers offers from many other boards                |
-| [LinkedIn](https://www.linkedin.com/jobs/)       | job lists, signed in or not; no automated checks run against it |
+| Board                                            | Notes                                                  |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| [justjoin.it](https://justjoin.it)               |                                                        |
+| [nofluffjobs.com](https://nofluffjobs.com)       | also detects "Agencja Pracy, nr KRAZ" in company names |
+| [theprotocol.it](https://theprotocol.it)         |                                                        |
+| [bulldogjob.pl](https://bulldogjob.pl)           |                                                        |
+| [czyjesteldorado.pl](https://czyjesteldorado.pl) | aggregator: covers offers from many other boards       |
 
 Want another board? It is one small file, see [docs/ADDING_A_SITE.md](docs/ADDING_A_SITE.md).
 
@@ -144,7 +143,7 @@ All build tools are open source and run locally (WXT, Vite, TypeScript); version
 
 ## Po polsku
 
-B2Bye usuwa z JustJoin.it, No Fluff Jobs, theprotocol.it, Bulldogjob, Czy jest Eldorado i LinkedIna oferty
+B2Bye usuwa z JustJoin.it, No Fluff Jobs, theprotocol.it, Bulldogjob i Czy jest Eldorado oferty
 firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych. Przycisk „bye”
 na karcie oferty ukrywa wszystkie oferty danej firmy, a lista domyślna jest kuratorowana według
 [jawnych kryteriów](lists/README.md). Interfejs jest po angielsku i po polsku. Błędny wpis na liście?
