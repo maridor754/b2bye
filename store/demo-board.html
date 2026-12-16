@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- A made-up job board with made-up companies, used only to render store screenshots.
+     It reuses the theprotocol adapter's data-test hooks so the real extension acts on it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo job board</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+        background: #eef1f5;
+        color: #1d2433;
+      }
+      header {
+        background: #fff;
+        border-bottom: 1px solid #dde2ea;
+        padding: 18px 40px;
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+      }
+      header b {
+        font-size: 20px;
+      }
+      header span {
+        color: #6b7385;
+        font-size: 13px;
+      }
+      main {
+        max-width: 860px;
+        margin: 24px auto;
+        display: grid;
+        gap: 12px;
+      }
+      a[data-test='list-item-offer'] {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #dde2ea;
+        border-radius: 10px;
+        padding: 16px 20px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #fff;
+      }
+      [data-test='text-jobTitle'] {
+        font-weight: 650;
+        font-size: 17px;
+        margin: 0 0 4px;
+      }
+      [data-test='text-employerName'] {
+        color: #4d5566;
+      }
+      .salary {
+        font-weight: 600;
+        color: #22703a;
+        white-space: nowrap;
+      }
+      .tags {
+        color: #6b7385;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>Jobs</b><span>demo board · sample data · fictional companies</span></header>
+    <main id="offers"></main>
+    <script>
+      const offers = [
+        [
+          'Senior Backend Engineer (Go)',
+          'Lumen Labs',
+          '24 000 – 30 000 PLN',
+          'Go · Kubernetes · Remote',
+          '#3b6fd8',
+        ],
+        [
+          'Java Developer',
+          'Northwind Staffing',
+          '18 000 – 22 000 PLN',
+          'Java · Spring · Hybrid',
+          '#7a7f8c',
+        ],
+        [
+          'Data Engineer',
+          'Fjord Analytics',
+          '22 000 – 28 000 PLN',
+          'Python · Spark · Remote',
+          '#1f9d8b',
+        ],
+        [
+          'Frontend Developer (React)',
+          'Contoso Body Lease',
+          '16 000 – 21 000 PLN',
+          'React · TypeScript · Remote',
+          '#7a7f8c',
+        ],
+        [
+          'Platform Engineer',
+          'Orbit Health',
+          '25 000 – 31 000 PLN',
+          'AWS · Terraform · Kraków',
+          '#d0603b',
+        ],
+        [
+          'QA Automation Engineer',
+          'Delta Kadry (Agencja Pracy, nr KRAZ: 0000)',
+          '14 000 – 17 000 PLN',
+          'Playwright · Hybrid',
+          '#7a7f8c',
+        ],
+        [
+          'Game Developer (C++)',
+          'Kestrel Games',
+          '20 000 – 26 000 PLN',
+          'C++ · Unreal · Wrocław',
+          '#8a4fd1',
+        ],
+        [
+          'Senior Java Developer',
+          'Northwind Staffing',
+          '19 000 – 23 000 PLN',
+          'Java · Kafka · Remote',
+          '#7a7f8c',
+        ],
+        [
+          'iOS Developer',
+          'Pixel & Pine',
+          '21 000 – 27 000 PLN',
+          'Swift · SwiftUI · Remote',
+          '#c43d6b',
+        ],
+      ];
+      document.getElementById('offers').replaceChildren(
+        ...offers.map(([title, company, salary, tags, color], i) => {
+          const a = document.createElement('a');
+          a.dataset.test = 'list-item-offer';
+          a.href = `/demo/offer/${i}`;
+          const logo = Object.assign(document.createElement('div'), {
+            className: 'logo',
+            textContent: company[0],
+          });
+          logo.style.background = color;
+          const body = document.createElement('div');
+          body.append(
+            Object.assign(document.createElement('h2'), { textContent: title }),
+            Object.assign(document.createElement('div'), { textContent: company }),
+            Object.assign(document.createElement('div'), { className: 'tags', textContent: tags }),
+          );
+          body.children[0].dataset.test = 'text-jobTitle';
+          body.children[1].dataset.test = 'text-employerName';
+          a.append(
+            logo,
+            body,
+            Object.assign(document.createElement('div'), {
+              className: 'salary',
+              textContent: salary,
+            }),
+          );
+          return a;
+        }),
+      );
+    </script>
+  </body>
+</html>
