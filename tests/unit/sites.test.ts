@@ -64,8 +64,15 @@ const EXPECTED: Record<string, Expectation> = {
     ],
   },
   linkedin: {
-    cards: 5, // includes one emptied (off-screen) list item
+    cards: 10, // includes a "Show all" link and one emptied (off-screen) list item
     offers: [
+      {
+        company: 'Acme Staffing',
+        title: 'Integration Engineer',
+        urlIncludes: '/jobs/view/2000000001/',
+      },
+      { company: 'Product Co', title: 'Kotlin Developer', urlIncludes: '/jobs/view/2000000002/' },
+      { company: 'Body Lease', title: 'Platform Engineer', urlIncludes: 'currentJobId=2000000003' },
       {
         company: 'Acme Staffing',
         title: 'Senior Java Developer',
@@ -73,6 +80,7 @@ const EXPECTED: Record<string, Expectation> = {
       },
       { company: 'Product Co', title: 'Rust Engineer', urlIncludes: '/jobs/view/1000000003' },
       { company: 'Body Lease', title: 'QA Engineer', urlIncludes: '/jobs/view/1000000004' },
+      { company: 'Product Co', title: 'Data Engineer', urlIncludes: '/jobs/view/1000000006' },
       { company: 'Product Co', title: 'Go Engineer', urlIncludes: '/jobs/view/go-engineer' },
     ],
   },
@@ -109,12 +117,28 @@ describe.each(SITES.all().map((site) => [site.id, site] as const))('%s adapter',
 describe('linkedin adapter', () => {
   const li = SITES.get('linkedin')!;
 
-  it('hides the list item around a bare card, and the virtualised item itself', () => {
+  it('hides the wrappers that hold only one card, never a shared list', () => {
     loadFixture('linkedin');
-    const [search, , , bare, guest] = li.findCards(document);
+    const [result, , home, , search, , , bare, , guest] = li.findCards(document);
+    // Current UI: the item wrapper two levels up, which holds this card only.
+    const resultTarget = li.hideTarget(result!);
+    expect(resultTarget.contains(result!)).toBe(true);
+    expect(resultTarget.textContent?.trim()).toBe(result!.textContent?.trim());
+    expect(li.hideTarget(home!).matches('[data-display-contents="true"]')).toBe(true);
+    // Older UI.
     expect(li.hideTarget(search!)).toBe(search);
     expect(li.hideTarget(bare!).matches('li.discovery-templates-entity-item')).toBe(true);
-    expect(li.hideTarget(guest!)).toBe(guest);
+    expect(li.hideTarget(guest!).contains(guest!)).toBe(true);
+  });
+
+  it('does not climb past the page body', () => {
+    const parsed = new DOMParser().parseFromString(
+      '<a componentkey="k" href="/jobs/search-results/?currentJobId=1"><div data-display-contents="true"><p><span aria-hidden="true">T</span></p></div><div><p>Acme</p></div></a>',
+      'text/html',
+    );
+    document.body.replaceChildren(...parsed.body.childNodes);
+    const [card] = li.findCards(document);
+    expect(li.hideTarget(card!)).toBe(card);
   });
 
   it('never hides a list that holds several cards', () => {

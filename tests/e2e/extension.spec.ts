@@ -40,8 +40,8 @@ const BOARDS = [
     id: 'linkedin',
     origin: 'https://www.linkedin.com',
     path: '/jobs/search/',
-    card: 'li[data-occludable-job-id]',
-    title: 'Rust Engineer',
+    card: '[role="button"][componentkey^="job-card-component-ref-"]',
+    title: 'Kotlin Developer',
   },
 ] as const;
 
