@@ -1,3 +1,6 @@
+<!-- Title: Conventional Commits, e.g. "feat: add a job board", "fix: …", "lists: add Acme".
+     The title decides the release: see docs/RELEASING.md. -->
+
 ## What and why
 
 <!-- What does this change, and why? Link the issue if there is one. -->

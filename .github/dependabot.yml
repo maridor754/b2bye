@@ -15,8 +15,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Conventional Commits titles that never trigger a release: build(deps): …
     commit-message:
-      prefix: deps
+      prefix: build
+      include: scope
     labels: [dependencies]
 
   - package-ecosystem: github-actions
@@ -31,4 +33,5 @@ updates:
         patterns: ['*']
     commit-message:
       prefix: ci
+      include: scope
     labels: [dependencies]

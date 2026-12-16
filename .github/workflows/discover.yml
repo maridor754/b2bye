@@ -18,7 +18,7 @@ jobs:
   discover:
     name: Discover and propose
     if: github.repository == 'maridor754/b2bye'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
@@ -57,7 +57,7 @@ jobs:
           gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --label list-update \
             --title "lists: companies found by discovery ($(date -u +%F))" --body-file lists/discovery-report.md
           # PRs opened with GITHUB_TOKEN do not trigger workflows: dispatch every required check.
-          for wf in ci.yml codeql.yml dependency-review.yml cla.yml; do
+          for wf in ci.yml codeql.yml dependency-review.yml cla.yml pr-title.yml; do
             gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref "$branch"
           done
           cat lists/discovery-report.md >> "$GITHUB_STEP_SUMMARY"

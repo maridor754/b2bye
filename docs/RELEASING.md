@@ -1,21 +1,45 @@
 # Releasing
 
-1. Bump `version` in `package.json` (and `npm install` to sync the lockfile), merge to `main`.
-2. Tag and push: `git tag -a v0.2.0 -m "B2Bye 0.2.0" && git push origin v0.2.0`.
-3. `release.yml` runs the tests, builds Chrome / Firefox / Edge packages and a sources zip, writes
-   `SHA256SUMS.txt`, attests build provenance and publishes a GitHub Release with every file.
-4. If store publishing is switched on (below), the store jobs wait for your approval in the
-   `stores` environment (Actions → the run → _Review deployments_), then upload to the stores,
-   where the version goes through each store's review.
+Releases are automatic: **merging a pull request to `main` is the approval.** The squash commit's
+subject is the PR title, written in [Conventional Commits](https://www.conventionalcommits.org)
+form, and the type decides the release (checked on every PR by the required _Pull request title_
+check, logic in `src/release/version.ts`):
+
+| PR title                                                    | Release                    |
+| ----------------------------------------------------------- | -------------------------- |
+| `feat: …`                                                   | minor: 0.2.0 → 0.3.0       |
+| `fix: …`, `perf: …`, `lists: …`, `i18n: …`, `revert: …`     | patch: 0.2.0 → 0.2.1       |
+| any type with `!`, e.g. `feat!: …`, `fix(storage)!: …`      | major: 0.2.0 → 1.0.0       |
+| `docs`, `test`, `ci`, `build`, `chore`, `refactor`, `style` | none (ships with the next) |
+
+A scope is optional: `feat(sites): add LinkedIn job lists`. Dependabot titles are
+`build(deps): …` and `ci(deps): …`, so dependency updates never release on their own.
+
+`release.yml` then:
+
+1. finds the latest `vX.Y.Z` tag and computes the next version;
+2. stamps it into `package.json` in the build only (the file in git stays at `0.0.0`; tags are
+   the source of truth), runs the tests, builds Chrome / Firefox / Edge packages and a sources
+   zip, writes `SHA256SUMS.txt` and attests build provenance;
+3. tags the merge commit and publishes a GitHub Release with every file;
+4. uploads to every store that is switched on (below), without another approval. Each store
+   still reviews the version. Chrome replaces a version still in review with the new one; Edge
+   refuses a new version while one is in review, so its job fails until the review is done
+   (_Re-run failed jobs_ then).
+
+To release what is already on `main` by hand (for example after merging only `docs:` or `ci:` PRs):
+Actions → Release → _Run workflow_ on `main`, pick the bump.
+
+Releases run one at a time, in merge order. To ship several changes as one version, merge them
+in one PR, or merge the non-releasing ones first.
 
 ## Store publishing
 
 Firefox and Edge are free; the Chrome Web Store charges a one-time developer registration fee.
-Each store needs a one-time manual setup; after that every tag publishes.
+Each store needs a one-time manual setup; after that every release publishes.
 
 Where to put the values: **secrets** and ID variables go to the `stores` environment
-(Settings → Environments → stores), so only approved release jobs started from a `v*.*.*` tag can
-read them. The on/off switches (`PUBLISH_FIREFOX`, `PUBLISH_EDGE`, `PUBLISH_CHROME`, `SIGN_FIREFOX_XPI`) must be
+(Settings → Environments → stores), so only release jobs running on `main` can read them. The on/off switches (`PUBLISH_FIREFOX`, `PUBLISH_EDGE`, `PUBLISH_CHROME`, `SIGN_FIREFOX_XPI`) must be
 **repository** variables (Settings → Secrets and variables → Actions → Variables), because
 GitHub decides whether to start a job before it loads the environment.
 

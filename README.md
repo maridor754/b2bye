@@ -113,7 +113,8 @@ Every pull request, including Dependabot's, must pass all of these before it can
 
 Supply chain: every action is pinned to a commit SHA, every npm package to an exact version,
 dependency install scripts are blocked, and Dependabot waits a few days before proposing a release.
-Dependabot PRs merge automatically once everything above is green.
+Dependabot patch and minor updates merge automatically once everything above is green; major
+updates wait for a review.
 
 ## Development
 

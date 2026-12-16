@@ -12,6 +12,8 @@ Thanks for helping. Three kinds of contribution are especially welcome:
 
 - Neutral, factual language about companies. No insults, no opinions, no "scam" claims.
 - Code, comments and commit messages in English.
+- PR titles follow Conventional Commits (`feat: …`, `fix: …`, `lists: …`); the title decides
+  the release, see [docs/RELEASING.md](docs/RELEASING.md).
 - `npm run check` must pass, and coverage stays at 100% (CI enforces it).
 - Use made-up company names in test fixtures.
 - New dependencies are pinned exactly; think twice before adding one.

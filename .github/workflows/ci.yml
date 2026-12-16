@@ -17,7 +17,7 @@ concurrency:
 jobs:
   checks:
     name: Lint, types & unit tests (100% coverage)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -45,7 +45,7 @@ jobs:
 
   build:
     name: Build & lint extension packages
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -76,7 +76,7 @@ jobs:
 
   e2e:
     name: End-to-end tests (Chromium)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -103,7 +103,7 @@ jobs:
 
   supply-chain:
     name: Dependency audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -125,7 +125,7 @@ jobs:
 
   workflows:
     name: Workflow security (zizmor)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

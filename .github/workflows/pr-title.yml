@@ -1,0 +1,42 @@
+name: PR title
+
+# The PR title becomes the squash commit on main and decides the release (release.yml):
+# it must follow Conventional Commits with one of the types in src/release/version.ts.
+# Required check on main.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  # Dispatched by discover.yml for its own pull requests, whose titles are fixed ("lists: …").
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  title:
+    name: Pull request title
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Dispatched by repository automation
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "Automation titles follow the format."
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - if: github.event_name == 'pull_request'
+        run: npm ci
+      - name: Check the title
+        if: github.event_name == 'pull_request'
+        run: npx tsx scripts/release.ts check-title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
