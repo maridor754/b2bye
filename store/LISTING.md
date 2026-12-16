@@ -20,7 +20,7 @@ fictional companies.
 
 ## English
 
-**Summary** (AMO ≤ 250 characters; Edge uses the manifest description)
+**Summary** (AMO ≤ 250 characters; Edge and Chrome use the manifest description, max 132 characters: `public/_locales/*/messages.json`)
 
 ```text
 Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on job boards, so you only see companies that hire for themselves.

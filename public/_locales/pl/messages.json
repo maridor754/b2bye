@@ -5,6 +5,6 @@
   },
   "extDescription": {
     "message": "Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych na portalach z ofertami pracy.",
-    "description": "Opis w sklepie i manifeście."
+    "description": "Opis w sklepie i manifeście. Maks. 132 znaki (limit Chrome Web Store / Edge Add-ons)."
   }
 }
