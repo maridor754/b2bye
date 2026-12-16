@@ -13,7 +13,7 @@ fictional companies.
 | AMO categories (Firefox) | Search Tools, Other                                                                                                                                |
 | AMO categories (Android) | Other                                                                                                                                              |
 | AMO licence              | Other / custom: "PolyForm Noncommercial 1.0.0", text from `LICENSE.md`                                                                             |
-| AMO tags                 | jobs, recruitment, privacy, filter, poland                                                                                                         |
+| AMO tags                 | jobs, job board, recruitment, filter, privacy                                                                                                      |
 | Edge category            | Productivity                                                                                                                                       |
 | Edge search terms        | job board, body leasing, B2B, recruitment, IT jobs, justjoin, nofluffjobs                                                                          |
 | Images                   | `logo-300.png` (Edge logo), `<locale>/screenshot-1..4.png` (1280×800), `<locale>/promo-small.png` (440×280), `<locale>/promo-large.png` (1400×560) |
@@ -22,64 +22,59 @@ fictional companies.
 
 **Summary** (AMO ≤ 250 characters; Edge uses the manifest description)
 
-> Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on Polish IT job boards.
+```text
+Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on job boards, so you only see companies that hire for themselves.
+```
 
 **Description**
 
-B2Bye removes job offers posted by body-leasing firms, IT contracting brokers and staffing
-agencies from Polish IT job boards, so you only see companies that hire for themselves.
+```text
+B2Bye removes job offers posted by body-leasing firms, IT contracting brokers and staffing agencies from job boards, so you only see companies that hire for themselves.
 
-Supported boards: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl and the
-czyjesteldorado.pl aggregator.
+Supported today: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl and the czyjesteldorado.pl aggregator. More boards, including international ones, are on the way: each board is a small adapter, and requests are welcome on GitHub.
 
 • Offers are removed completely: no greyed-out cards, no gaps.
 • A "bye" stamp on every offer hides all offers from that company on every board, with Undo.
-• A curated default list in three categories you can switch off: staffing and recruitment
-agencies, IT contracting and body leasing, and (off by default) large IT services vendors.
-Every entry has a public basis: a KRAZ registration or the company's own description of its
-business. The criteria are published and any company can request a correction.
-• Agencies that state a KRAZ number (Polish register of employment agencies) in their name are
-hidden automatically.
+• A curated default list in three categories you can switch off: staffing and recruitment agencies, IT contracting and body leasing, and (off by default) large IT services vendors. Every entry has a public basis, such as an employment-agency registration or the company's own description of its business. The criteria are published and any company can request a correction.
+• Agencies that declare an employment-agency registration in their name (such as a number in Poland's KRAZ register) are hidden automatically.
 • A "never hide" list always wins: keep any company visible.
 • The popup shows a receipt of what was hidden on the current page.
 • English and Polish interface.
-• Private: no data collection, no analytics, no network requests. Only the "storage" permission
-and access to the supported boards.
+• Private: no data collection, no analytics, no network requests. Only the "storage" permission and access to the supported boards.
 
-Free and open source (source-available, noncommercial licence): https://github.com/maridor754/b2bye
+Free and source-available (noncommercial licence): https://github.com/maridor754/b2bye
 
 B2Bye is an independent project, not affiliated with or endorsed by any of the job boards it supports.
+```
 
 ## Polski
 
 **Krótki opis**
 
-> Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych na polskich portalach z ofertami IT.
+```text
+Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych na portalach z ofertami pracy.
+```
 
 **Opis**
 
-B2Bye usuwa z polskich portali z ofertami IT ogłoszenia firm body leasingowych, pośredników
-kontraktorów IT i agencji rekrutacyjnych, żebyś widział tylko firmy, które zatrudniają dla siebie.
+```text
+B2Bye usuwa z portali z ofertami pracy ogłoszenia firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych, żebyś widział tylko firmy, które zatrudniają dla siebie.
 
-Obsługiwane portale: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl oraz agregator
-czyjesteldorado.pl.
+Obecnie obsługiwane: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl oraz agregator czyjesteldorado.pl. Kolejne portale, także zagraniczne, są w drodze: każdy to mały adapter, a prośby o nowe portale można zgłaszać na GitHubie.
 
 • Oferty znikają całkowicie: bez wyszarzonych kart i pustych miejsc.
 • Pieczątka „bye” na każdej ofercie ukrywa wszystkie oferty tej firmy na każdym portalu, z opcją Cofnij.
-• Kuratorowana lista domyślna w trzech kategoriach, które możesz wyłączyć: agencje rekrutacyjne
-i pracy, kontraktorzy IT i body leasing oraz (domyślnie wyłączeni) duzi dostawcy usług IT.
-Każdy wpis ma publiczną podstawę: wpis w KRAZ albo opis działalności podany przez samą firmę.
-Kryteria są jawne, a każda firma może zgłosić korektę.
-• Agencje podające w nazwie numer KRAZ (Krajowy Rejestr Agencji Zatrudnienia) są ukrywane automatycznie.
+• Kuratorowana lista domyślna w trzech kategoriach, które możesz wyłączyć: agencje rekrutacyjne i pracy, kontraktorzy IT i body leasing oraz (domyślnie wyłączeni) duzi dostawcy usług IT. Każdy wpis ma publiczną podstawę, np. wpis do rejestru agencji zatrudnienia albo opis działalności podany przez samą firmę. Kryteria są jawne, a każda firma może zgłosić korektę.
+• Agencje, które podają w nazwie wpis do rejestru agencji zatrudnienia (np. polskiego KRAZ), są ukrywane automatycznie.
 • Lista „nigdy nie ukrywaj” ma zawsze pierwszeństwo.
 • Popup pokazuje „paragon” z tym, co ukryto na bieżącej stronie.
 • Interfejs po angielsku i po polsku.
-• Prywatność: zero zbierania danych, zero analityki, zero zapytań sieciowych. Tylko uprawnienie
-„storage” i dostęp do obsługiwanych portali.
+• Prywatność: zero zbierania danych, zero analityki, zero zapytań sieciowych. Tylko uprawnienie „storage” i dostęp do obsługiwanych portali.
 
-Darmowe, kod otwarty (licencja niekomercyjna): https://github.com/maridor754/b2bye
+Darmowe, kod dostępny publicznie (licencja niekomercyjna): https://github.com/maridor754/b2bye
 
 B2Bye to niezależny projekt, niepowiązany z obsługiwanymi portalami.
+```
 
 ## Notes for reviewers (AMO "Notes to reviewer" / Edge "Notes for certification")
 
