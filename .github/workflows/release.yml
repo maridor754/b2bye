@@ -1,21 +1,71 @@
 name: Release
 
-# Push a tag like v1.2.3 (matching package.json) to build, attest and publish a release.
-# Store publishing is opt-in per store through repository variables; see docs/RELEASING.md.
+# Every merge to main may release. The squash commit's subject is the PR title (Conventional
+# Commits): feat → minor, fix/perf/lists/i18n/revert → patch, "!" → major, other types → no
+# release (src/release/version.ts). The version comes from the latest vX.Y.Z tag; the release
+# creates the next tag. Merging a PR is the maintainer's approval: store jobs then run without
+# another prompt. Store publishing is opt-in per store through repository variables; see
+# docs/RELEASING.md.
 on:
   push:
-    tags: ['v*.*.*']
+    branches: [main]
+  # Manual release of what is already on main (e.g. changes merged without a releasing type).
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
 
 permissions: {}
 
+# One release at a time, in merge order; never cancel a release half-way through the stores.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  plan:
+    name: Plan release
+    # Manual runs only from main: the stores environment accepts nothing else anyway.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # every tag, to find the latest version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - id: plan
+        run: npx tsx scripts/release.ts plan
+        env:
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
+          BUMP: ${{ inputs.bump }}
+
   build:
     name: Build packages
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
       attestations: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -28,8 +78,10 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
-      - name: Tag must match package.json version
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      # Only in the build: package.json in git stays at 0.0.0, the tags are the source of truth.
+      # The sources zip carries the stamped package.json, so store reviewers rebuild this version.
+      - name: Stamp the version
+        run: npm version "$VERSION" --no-git-tag-version
       - run: npm run test:coverage
       - run: npm run zip
       - run: npm run zip:firefox
@@ -50,10 +102,12 @@ jobs:
 
   github-release:
     name: GitHub release
-    needs: build
+    needs: [plan, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -62,17 +116,21 @@ jobs:
         with:
           name: release
           path: release
-      - name: Create release with downloadable packages
-        run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "B2Bye $GITHUB_REF_NAME"
+      - name: Tag the merge commit and create the release with downloadable packages
+        run: >-
+          gh release create "v$VERSION" release/* --repo "$GITHUB_REPOSITORY"
+          --target "$GITHUB_SHA" --generate-notes --title "B2Bye v$VERSION"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   firefox-signed-xpi:
     name: Signed Firefox XPI for GitHub (self-hosted)
-    needs: github-release
+    needs: [plan, github-release]
     if: vars.SIGN_FIREFOX_XPI == 'true'
     runs-on: ubuntu-latest
     environment: stores
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     permissions:
       contents: write
     steps:
@@ -87,6 +145,7 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - run: npm ci
+      - run: npm version "$VERSION" --no-git-tag-version
       - name: Build with the self-hosted add-on ID
         run: npm run build:firefox
         env:
@@ -95,24 +154,26 @@ jobs:
       - name: Sign as an unlisted add-on on addons.mozilla.org
         run: >-
           npx web-ext sign --channel unlisted --source-dir .output/firefox-mv3
-          --upload-source-code ".output/b2bye-${GITHUB_REF_NAME#v}-sources.zip"
+          --upload-source-code ".output/b2bye-$VERSION-sources.zip"
           --artifacts-dir signed --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
         env:
           AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
       - name: Attach to the release
         run: |
-          for f in signed/*.xpi; do mv "$f" "signed/b2bye-${GITHUB_REF_NAME#v}-firefox-signed.xpi"; done
-          gh release upload "$GITHUB_REF_NAME" signed/*.xpi --repo "$GITHUB_REPOSITORY"
+          for f in signed/*.xpi; do mv "$f" "signed/b2bye-$VERSION-firefox-signed.xpi"; done
+          gh release upload "v$VERSION" signed/*.xpi --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   publish-firefox:
     name: Publish to Firefox Add-ons
-    needs: build
+    needs: [plan, build]
     if: vars.PUBLISH_FIREFOX == 'true'
     runs-on: ubuntu-latest
     environment: stores
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     permissions:
       contents: read
     steps:
@@ -134,8 +195,8 @@ jobs:
       - name: Submit for review
         run: >-
           npx wxt submit
-          --firefox-zip "release/b2bye-${GITHUB_REF_NAME#v}-firefox.zip"
-          --firefox-sources-zip "release/b2bye-${GITHUB_REF_NAME#v}-sources.zip"
+          --firefox-zip "release/b2bye-$VERSION-firefox.zip"
+          --firefox-sources-zip "release/b2bye-$VERSION-sources.zip"
         env:
           FIREFOX_EXTENSION_ID: ${{ vars.FIREFOX_EXTENSION_ID }}
           FIREFOX_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
@@ -143,10 +204,12 @@ jobs:
 
   publish-edge:
     name: Publish to Microsoft Edge Add-ons
-    needs: build
+    needs: [plan, build]
     if: vars.PUBLISH_EDGE == 'true'
     runs-on: ubuntu-latest
     environment: stores
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     permissions:
       contents: read
     steps:
@@ -166,7 +229,7 @@ jobs:
           name: release
           path: release
       - name: Submit for review
-        run: npx wxt submit --edge-zip "release/b2bye-${GITHUB_REF_NAME#v}-edge.zip"
+        run: npx wxt submit --edge-zip "release/b2bye-$VERSION-edge.zip"
         env:
           EDGE_PRODUCT_ID: ${{ vars.EDGE_PRODUCT_ID }}
           EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
@@ -174,10 +237,12 @@ jobs:
 
   publish-chrome:
     name: Publish to Chrome Web Store
-    needs: build
+    needs: [plan, build]
     if: vars.PUBLISH_CHROME == 'true'
     runs-on: ubuntu-latest
     environment: stores
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
     permissions:
       contents: read
     steps:
@@ -197,9 +262,11 @@ jobs:
           name: release
           path: release
       - name: Submit for review
-        run: npx wxt submit --chrome-zip "release/b2bye-${GITHUB_REF_NAME#v}-chrome.zip"
+        run: npx wxt submit --chrome-zip "release/b2bye-$VERSION-chrome.zip"
         env:
           CHROME_API_VERSION: v2
+          # A newer release replaces one still waiting for review.
+          CHROME_CANCEL_PENDING: true
           CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
           CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
           CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}

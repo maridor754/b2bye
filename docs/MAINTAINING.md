@@ -6,7 +6,11 @@
   `Lint, types & unit tests (100% coverage)`, `Build & lint extension packages`,
   `End-to-end tests (Chromium)`, `Dependency audit`, `Workflow security (zizmor)`,
   `Dependency review`, `CodeQL (javascript-typescript)`, `CodeQL (actions)`,
-  `Contributor License Agreement`; block force pushes.
+  `Contributor License Agreement`, `Pull request title`; block force pushes.
+- **Squash merge commit title = pull request title** (Settings → General → Pull Requests): the
+  release reads the PR title from the squash commit.
+- **`stores` environment**: deployment branch `main`, no required reviewers (merging is the
+  approval).
 - **Allow auto-merge** (Dependabot PRs merge themselves once every required check is green).
 - **Actions → Workflow permissions**: read-only default, _Allow GitHub Actions to create and
   approve pull requests_ on (the discovery job opens PRs).
