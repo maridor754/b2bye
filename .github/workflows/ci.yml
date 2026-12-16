@@ -65,10 +65,13 @@ jobs:
       - run: npm run zip:edge
       - name: Mozilla add-ons linter (same checks as addons.mozilla.org)
         run: npx web-ext lint --source-dir .output/firefox-mv3 --self-hosted=false --warnings-as-errors
+      - name: Collect packages
+        run: mkdir dist && cp .output/*.zip dist/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: extension-packages
-          path: .output/*.zip
+          path: dist/
+          if-no-files-found: error
           retention-days: 14
 
   e2e:

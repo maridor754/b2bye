@@ -43,6 +43,7 @@ export default defineConfig({
       '.github/**',
       'docs/**',
       'coverage/**',
+      'dist/**',
       'test-results/**',
       'playwright-report/**',
       'web-ext-artifacts/**',
