@@ -10,11 +10,12 @@
 
 ## Store publishing
 
-Both stores are free. Each needs a one-time manual setup; after that every tag publishes.
+Firefox and Edge are free; the Chrome Web Store charges a one-time developer registration fee.
+Each store needs a one-time manual setup; after that every tag publishes.
 
 Where to put the values: **secrets** and ID variables go to the `stores` environment
 (Settings → Environments → stores), so only approved release jobs started from a `v*.*.*` tag can
-read them. The on/off switches (`PUBLISH_FIREFOX`, `PUBLISH_EDGE`, `SIGN_FIREFOX_XPI`) must be
+read them. The on/off switches (`PUBLISH_FIREFOX`, `PUBLISH_EDGE`, `PUBLISH_CHROME`, `SIGN_FIREFOX_XPI`) must be
 **repository** variables (Settings → Secrets and variables → Actions → Variables), because
 GitHub decides whether to start a job before it loads the environment.
 
@@ -53,8 +54,26 @@ GitHub decides whether to start a job before it loads the environment.
 
 ### Chrome Web Store
 
-Not wired up: a developer account costs a one-time fee. Chrome, Brave, Opera and Vivaldi users
-install the `chrome.zip` from GitHub Releases.
+Brave, Opera and Vivaldi install from the Chrome Web Store too.
+
+1. Register at <https://chrome.google.com/webstore/devconsole> (one-time fee), verify the
+   contact email, and declare yourself a **non-trader** (B2Bye is non-commercial).
+2. First version, by hand: _Add new item_ → upload `b2bye-<version>-chrome.zip` from the latest
+   GitHub Release. Fill in _Store listing_ (English, plus Polish under _Add language_),
+   _Privacy_ (answers in `store/LISTING.md`) and _Distribution_ (public, all regions) →
+   _Submit for review_.
+3. Note two IDs: the **extension ID** (the item's 32-letter ID) and the **publisher ID** (in the
+   dashboard URL: `…/devconsole/<publisher-id>/…`).
+4. Service account for the API (free Google Cloud project, no billing needed):
+   <https://console.cloud.google.com> → new project → _APIs & Services_ → enable
+   **Chrome Web Store API** → _IAM & Admin_ → _Service accounts_ → _Create service account_
+   (no roles) → _Keys_ → _Add key_ → _Create new key_ → JSON. Then, in the Chrome Web Store
+   dashboard → _Account_ → add the service account's email.
+5. In GitHub: `stores` environment secrets `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL` (`client_email`
+   from the JSON) and `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY` (`private_key` from the JSON, as
+   real line breaks: `gh secret set … < key.pem`), variables `CHROME_EXTENSION_ID` and
+   `CHROME_PUBLISHER_ID`; repository variable `PUBLISH_CHROME` = `true`. Delete the JSON file
+   afterwards.
 
 ## Store images
 

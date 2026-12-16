@@ -1,6 +1,6 @@
 # Store listing
 
-Copy-paste source for addons.mozilla.org and Microsoft Edge Add-ons. Images in this folder are
+Copy-paste source for addons.mozilla.org, Microsoft Edge Add-ons and the Chrome Web Store. Images in this folder are
 rendered by `npx tsx scripts/store-assets.ts` (after `npm run build`) from a demo board with
 fictional companies.
 
@@ -16,6 +16,7 @@ fictional companies.
 | AMO tags                 | jobs, job board, recruitment, filter, privacy                                                                                                      |
 | Edge category            | Productivity                                                                                                                                       |
 | Edge search terms        | job board, body leasing, B2B, recruitment, IT jobs, justjoin, nofluffjobs                                                                          |
+| Chrome category          | Productivity → Tools                                                                                                                               |
 | Images                   | `logo-300.png` (Edge logo), `<locale>/screenshot-1..4.png` (1280×800), `<locale>/promo-small.png` (440×280), `<locale>/promo-large.png` (1400×560) |
 
 ## English
@@ -76,7 +77,32 @@ Darmowe, kod dostępny publicznie (licencja niekomercyjna): https://github.com/m
 B2Bye to niezależny projekt, niepowiązany z obsługiwanymi portalami.
 ```
 
-## Notes for reviewers (AMO "Notes to reviewer" / Edge "Notes for certification")
+## Chrome Web Store: Privacy tab
+
+**Single purpose**
+
+```text
+Hides job offers from body-leasing firms, IT contracting brokers and staffing agencies on supported job boards, using a company list the user can change.
+```
+
+**Permission justification: storage**
+
+```text
+Stores the user's settings, their own blocked and allowed companies, and local hide counters. Nothing leaves the browser.
+```
+
+**Host permission justification**
+
+```text
+Content scripts run only on the supported job boards, to read the company name on each offer card and hide offers from listed companies. No other sites are accessed and no requests are made.
+```
+
+**Are you using remote code?** No.
+
+**Data usage:** tick none of the data types, then tick all three certifications (not sold to
+third parties, not used for unrelated purposes, not used for creditworthiness or lending).
+
+## Notes for reviewers (AMO "Notes to reviewer" / Edge "Notes for certification" / Chrome)
 
 The extension is built with WXT (Vite). The uploaded sources zip rebuilds the exact package:
 
