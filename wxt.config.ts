@@ -38,12 +38,15 @@ export default defineConfig({
     artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip',
     sourcesTemplate: '{{name}}-{{version}}-sources.zip',
     // Reviewers get exactly what is needed to rebuild: no reports, artifacts or local env files.
+    // Pinned toolchain files are dotfiles, which are left out unless listed.
+    includeSources: ['.nvmrc', '.npmrc'],
     excludeSources: [
       'tests/live/**',
       '.github/**',
       'docs/**',
       'coverage/**',
       'dist/**',
+      'store/**',
       'test-results/**',
       'playwright-report/**',
       'web-ext-artifacts/**',

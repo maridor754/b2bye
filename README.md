@@ -54,7 +54,7 @@ Want another board? It is one small file, see [docs/ADDING_A_SITE.md](docs/ADDIN
 - **Never hide.** Disagree with the list? One click keeps a company visible forever.
 - **English and Polish UI**, English by default, switchable in the popup.
 - **Private by design.** No accounts, no analytics, no network requests. Permissions: `storage`
-  plus the five boards above. Backup/restore your lists as JSON.
+  plus the five boards above. Backup/restore your lists as JSON. [Privacy policy](PRIVACY.md).
 
 ## Install
 
@@ -126,6 +126,20 @@ npx tsx scripts/discover.ts --dry-run   # what the weekly discovery would propos
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/RELEASING.md](docs/RELEASING.md).
+
+### Building from source (add-on reviewers)
+
+The sources zip attached to every release rebuilds the published packages byte for byte:
+
+```sh
+# Node.js 24 or 26 with npm 11 (tested: 24.24.0, 26.15.0; npm 11.21.3), Linux or macOS
+npm ci
+npm run zip:firefox   # -> .output/firefox-mv3/ and .output/b2bye-<version>-firefox.zip
+npm run zip:edge      # -> .output/edge-mv3/ and .output/b2bye-<version>-edge.zip
+```
+
+All build tools are open source and run locally (WXT, Vite, TypeScript); versions are pinned in
+`package-lock.json`. The output is minified, never obfuscated.
 
 ## Po polsku
 
