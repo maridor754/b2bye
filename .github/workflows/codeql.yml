@@ -6,6 +6,8 @@ on:
   pull_request:
   schedule:
     - cron: '17 4 * * 1'
+  # Dispatched by discover.yml for its pull requests.
+  workflow_dispatch:
 
 permissions: {}
 

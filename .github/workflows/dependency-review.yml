@@ -2,6 +2,8 @@ name: Dependency review
 
 on:
   pull_request:
+  # Dispatched by discover.yml for its pull requests (compares the branch with main).
+  workflow_dispatch:
 
 permissions: {}
 
@@ -20,6 +22,8 @@ jobs:
           persist-credentials: false
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
+          base-ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          head-ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fail-on-severity: low
           # Licences that would make a store build impossible to distribute freely.
           deny-licenses: AGPL-1.0-only, AGPL-3.0-only, AGPL-3.0-or-later, SSPL-1.0, BUSL-1.1
