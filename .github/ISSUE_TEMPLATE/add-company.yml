@@ -29,3 +29,10 @@ body:
       description: KRAZ number, or a link to the company's own page describing its staffing / outsourcing service.
     validations:
       required: true
+  - type: checkboxes
+    id: cla
+    attributes:
+      label: Contributor License Agreement
+      options:
+        - label: I have read and agree to the [B2Bye Contributor License Agreement](https://github.com/maridor754/b2bye/blob/main/CLA.md), version 1.0, for what I submit here.
+          required: true

@@ -151,8 +151,9 @@ na karcie oferty ukrywa wszystkie oferty danej firmy, a lista domyślna jest kur
 
 ## Licence
 
-Free forever, never for sale. Code: [PolyForm Noncommercial 1.0.0](LICENSE.md): use, study, modify
-and share it for any noncommercial purpose; selling it or a derivative is not allowed.
-Company lists: [CC BY-NC-SA 4.0](lists/LICENSE.md).
+Free to use. Code: [PolyForm Noncommercial 1.0.0](LICENSE.md): use, study, modify and share it for
+any noncommercial purpose. Commercial use, including selling B2Bye or a derivative, needs the
+maintainer's permission. Company lists: [CC BY-NC-SA 4.0](lists/LICENSE.md). Contributions are
+accepted under the [Contributor License Agreement](CLA.md).
 
 B2Bye is an independent project, not affiliated with or endorsed by any of the job boards it supports.
