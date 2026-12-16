@@ -15,7 +15,7 @@ fictional companies.
 | AMO licence              | Other / custom: "PolyForm Noncommercial 1.0.0", text from `LICENSE.md`                                                                             |
 | AMO tags                 | jobs, job board, recruitment, filter, privacy                                                                                                      |
 | Edge category            | Productivity                                                                                                                                       |
-| Edge search terms        | job board, body leasing, B2B, recruitment, IT jobs, justjoin, nofluffjobs                                                                          |
+| Edge search terms        | body leasing, job board filter, IT jobs, B2B contract, recruitment agency, justjoin, linkedin jobs                                                 |
 | Chrome category          | Productivity → Tools                                                                                                                               |
 | Images                   | `logo-300.png` (Edge logo), `<locale>/screenshot-1..4.png` (1280×800), `<locale>/promo-small.png` (440×280), `<locale>/promo-large.png` (1400×560) |
 
@@ -32,7 +32,7 @@ Hide job offers from body-leasing firms, IT contracting brokers and staffing age
 ```text
 B2Bye removes job offers posted by body-leasing firms, IT contracting brokers and staffing agencies from job boards, so you only see companies that hire for themselves.
 
-Supported today: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl and the czyjesteldorado.pl aggregator. More boards, including international ones, are on the way: each board is a small adapter, and requests are welcome on GitHub.
+Supported today: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl, the czyjesteldorado.pl aggregator and LinkedIn job lists. More boards, including international ones, are on the way: each board is a small adapter, and requests are welcome on GitHub.
 
 • Offers are removed completely: no greyed-out cards, no gaps.
 • A "bye" stamp on every offer hides all offers from that company on every board, with Undo.
@@ -61,7 +61,7 @@ Ukrywa oferty firm body leasingowych, pośredników kontraktorów IT i agencji r
 ```text
 B2Bye usuwa z portali z ofertami pracy ogłoszenia firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych, żebyś widział tylko firmy, które zatrudniają dla siebie.
 
-Obecnie obsługiwane: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl oraz agregator czyjesteldorado.pl. Kolejne portale, także zagraniczne, są w drodze: każdy to mały adapter, a prośby o nowe portale można zgłaszać na GitHubie.
+Obecnie obsługiwane: justjoin.it, nofluffjobs.com, theprotocol.it, bulldogjob.pl, agregator czyjesteldorado.pl oraz listy ofert na LinkedInie. Kolejne portale, także zagraniczne, są w drodze: każdy to mały adapter, a prośby o nowe portale można zgłaszać na GitHubie.
 
 • Oferty znikają całkowicie: bez wyszarzonych kart i pustych miejsc.
 • Pieczątka „bye” na każdej ofercie ukrywa wszystkie oferty tej firmy na każdym portalu, z opcją Cofnij.
@@ -112,5 +112,5 @@ The extension is built with WXT (Vite). The uploaded sources zip rebuilds the ex
     # output: .output/firefox-mv3/ and .output/b2bye-<version>-firefox.zip
 
 No remote code, no network requests, no obfuscation. Permissions: "storage" and content scripts on
-the five supported job boards. To test: open https://justjoin.it, hover an offer, press the "bye"
+the six supported job boards. To test: open https://justjoin.it, hover an offer, press the "bye"
 stamp; all offers from that company disappear and the popup lists them.
