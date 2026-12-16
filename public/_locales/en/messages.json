@@ -4,7 +4,7 @@
     "description": "Extension name. Do not translate."
   },
   "extDescription": {
-    "message": "Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on Polish IT job boards.",
+    "message": "Hide job offers from body-leasing firms, IT contracting brokers and staffing agencies on job boards, so you only see companies that hire for themselves.",
     "description": "Store and manifest description."
   }
 }

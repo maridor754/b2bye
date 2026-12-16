@@ -62,8 +62,8 @@ const CAPTIONS: Record<Locale, [string, string][]> = {
   ],
 };
 const TAGLINE: Record<Locale, string> = {
-  en: 'Wave bye to body leasing on Polish IT job boards',
-  pl: 'Pomachaj body leasingowi na polskich portalach IT',
+  en: 'Wave bye to middlemen on job boards',
+  pl: 'Pomachaj pośrednikom na portalach z ofertami pracy',
 };
 
 const company = (name: string, days: number) => ({

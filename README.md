@@ -4,7 +4,7 @@
 
 <h1 align="center">B2Bye</h1>
 
-<p align="center"><b>Wave bye to middlemen on Polish IT job boards.</b><br>
+<p align="center"><b>Wave bye to middlemen on job boards.</b><br>
 A browser extension that removes offers from body-leasing firms, IT contracting brokers and
 staffing agencies, so you only see companies that hire for themselves.</p>
 
