@@ -21,7 +21,7 @@ export interface RenderResult {
 }
 
 const CHALLENGE_TITLE =
-  /just a moment|attention required|access denied|forbidden|captcha|verify you are human/i;
+  /just a moment|cierpliwo|attention required|access denied|forbidden|captcha|verify you are human/i;
 
 export async function renderOffers(
   browser: Browser,
