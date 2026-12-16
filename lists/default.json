@@ -363,6 +363,14 @@
       "basis": "IT consultant brokerage (self-described on company website)."
     },
     {
+      "id": "qtalents",
+      "name": "QTalents.ai",
+      "aliases": ["QTalents.ai - QRQS.eu PSA", "QTalents"],
+      "category": "it-contracting",
+      "basis": "Runs a pool of IT specialists (\"Dołącz do puli\", \"sieci specjalistów\") assigned to client projects with an agreed scope and budget, on B2B invoices (self-described).",
+      "source": "https://qtalents.ai/talents"
+    },
+    {
       "id": "randstad",
       "name": "Randstad",
       "category": "staffing-agency",
