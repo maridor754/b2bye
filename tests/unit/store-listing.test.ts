@@ -26,6 +26,18 @@ describe('store listing', () => {
     expect(listingProblems(real)).toEqual([]);
   });
 
+  it('rejects lists of websites in descriptions, except the GitHub link', () => {
+    const problems = listingProblems(
+      listing({
+        description:
+          'Works on justjoin.it and nofluffjobs.com. Code: https://github.com/maridor754/b2bye',
+      }),
+    );
+    expect(problems).toEqual([
+      'en.description names websites (justjoin.it, nofluffjobs.com): Chrome rejects lists of sites as keyword spam',
+    ]);
+  });
+
   it('reports every broken limit', () => {
     const problems = listingProblems(
       listing(

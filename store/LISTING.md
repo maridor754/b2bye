@@ -28,6 +28,9 @@ Summary, description, screenshot captions and Edge search terms live in
 - opens an issue with the changed Chrome and Edge texts, ready to paste: their APIs cannot edit
   listings.
 
+Do not list the supported sites by domain in the descriptions: the Chrome Web Store rejected 0.2.1
+for that as keyword spam. Link the project page instead; the check below enforces it.
+
 `node scripts/store-listing.ts check` validates the store limits (also a unit test). Chrome and
 Edge show the manifest description as the short summary (max 132 characters:
 `public/_locales/*/messages.json`).

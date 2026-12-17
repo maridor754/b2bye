@@ -30,11 +30,18 @@ export const LIMITS = {
   summary: 250, // AMO
   description: 10_000, // Edge; AMO and Chrome allow more
   edgeTerms: 7,
+  websites: 0, // Chrome: a list of supported sites counts as keyword spam
   edgeTermLength: 30,
   edgeWords: 21,
 } as const;
 
 /** Every rule the stores enforce, so a bad edit fails in CI instead of in a store. */
+/** Domain names in a text, except the project's own GitHub link. */
+const websites = (text: string): string[] =>
+  [...text.matchAll(/\b[a-z0-9-]+\.(?:pl|it|com|io|eu|net|org|dev)\b/gi)]
+    .map(([domain]) => domain)
+    .filter((domain) => domain.toLowerCase() !== 'github.com');
+
 export function listingProblems(listing: Listing): string[] {
   const problems: string[] = [];
   const captionCounts = new Set<number>();
@@ -46,6 +53,12 @@ export function listingProblems(listing: Listing): string[] {
       problems.push(`${at('summary')} has ${l.summary.length} characters (max ${LIMITS.summary})`);
     }
     if (!l.description.trim()) problems.push(`${at('description')} is empty`);
+    const sites = websites(l.description);
+    if (sites.length > LIMITS.websites) {
+      problems.push(
+        `${at('description')} names websites (${sites.join(', ')}): Chrome rejects lists of sites as keyword spam`,
+      );
+    }
     if (l.description.length > LIMITS.description) {
       problems.push(`${at('description')} is longer than ${LIMITS.description} characters`);
     }
