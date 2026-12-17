@@ -48,7 +48,7 @@ const CAPTIONS: Record<Locale, [string, string][]> = {
       'Najedź na ofertę i kliknij „bye”: znikną wszystkie oferty tej firmy, na każdym portalu.',
     ],
     [
-      'Kwitek dostały firmy',
+      'Odprawiono z kwitkiem',
       'Zobacz, które firmy zniknęły z tej strony i ile ofert już pominąłeś.',
     ],
     [
