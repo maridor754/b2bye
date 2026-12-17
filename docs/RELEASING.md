@@ -99,6 +99,12 @@ Brave, Opera and Vivaldi install from the Chrome Web Store too.
    `CHROME_PUBLISHER_ID`; repository variable `PUBLISH_CHROME` = `true`. Delete the JSON file
    afterwards.
 
+## Store texts
+
+Store texts live in `store/listing.json`. On merge, the _Store listing_ workflow updates
+addons.mozilla.org through its API and opens an issue with the Chrome and Edge texts to paste:
+neither store has an API for listings. See `store/LISTING.md`.
+
 ## Store images
 
 `npm run build && npx tsx scripts/store-assets.ts` re-renders everything in `store/` from the
