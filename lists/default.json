@@ -7,13 +7,15 @@
       "id": "7n",
       "name": "7N",
       "category": "it-contracting",
-      "basis": "IT consultancy placing independent consultants at client projects (self-described)."
+      "basis": "IT consultancy placing independent consultants at client projects (self-described).",
+      "basisPl": "Firma konsultingowa IT, która kieruje niezależnych konsultantów do projektów klientów (opis własny)."
     },
     {
       "id": "accenture",
       "name": "Accenture",
       "category": "it-services-vendor",
       "basis": "Global IT services / consulting vendor.",
+      "basisPl": "Globalny dostawca usług IT i doradztwa.",
       "aliases": [
         "Accenture Song",
         "Accenture Strategy & Consulting",
@@ -24,115 +26,133 @@
       "id": "adecco",
       "name": "Adecco",
       "category": "staffing-agency",
-      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna, pośrednictwa i pracy tymczasowej (opis własny na stronie firmy)."
     },
     {
       "id": "akkodis",
       "name": "Akkodis",
       "aliases": ["Modis"],
       "category": "it-contracting",
-      "basis": "Engineering and IT consultancy / talent services (self-described)."
+      "basis": "Engineering and IT consultancy / talent services (self-described).",
+      "basisPl": "Firma konsultingowa w obszarze inżynierii i IT, dostarczająca specjalistów (opis własny)."
     },
     {
       "id": "alten",
       "name": "ALTEN",
       "category": "it-contracting",
-      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described)."
+      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described).",
+      "basisPl": "Firma konsultingowa w obszarze inżynierii i IT, kierująca konsultantów do projektów klientów (opis własny)."
     },
     {
       "id": "andersen",
       "name": "Andersen",
       "aliases": ["Andersen Lab"],
       "category": "it-services-vendor",
-      "basis": "IT services vendor offering team augmentation (self-described)."
+      "basis": "IT services vendor offering team augmentation (self-described).",
+      "basisPl": "Dostawca usług IT oferujący rozszerzanie zespołów klientów (team augmentation) (opis własny)."
     },
     {
       "id": "antal",
       "name": "Antal",
       "aliases": ["Antal International", "Antal SSC/BPO"],
       "category": "staffing-agency",
-      "basis": "Recruitment / staffing agency (self-described on company website)."
+      "basis": "Recruitment / staffing agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna i pośrednictwa pracy (opis własny na stronie firmy)."
     },
     {
       "id": "apreel",
       "name": "apreel",
       "category": "it-services-vendor",
       "basis": "Software development outsourcing company; client reviews on Clutch describe body leasing and staff augmentation engagements.",
+      "basisPl": "Firma outsourcingu programistycznego; opinie klientów na Clutch opisują współpracę w modelu body leasingu i staff augmentation.",
       "source": "https://clutch.co/profile/apreel"
     },
     {
       "id": "astek",
       "name": "ASTEK",
       "category": "it-contracting",
-      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described)."
+      "basis": "Engineering and IT consultancy providing consultants to client projects (self-described).",
+      "basisPl": "Firma konsultingowa w obszarze inżynierii i IT, kierująca konsultantów do projektów klientów (opis własny)."
     },
     {
       "id": "avenga-agency",
       "name": "Avenga",
       "category": "staffing-agency",
-      "basis": "Job listings name the company as \"Agencja Pracy, nr KRAZ: 8448\" (registered employment agency)."
+      "basis": "Job listings name the company as \"Agencja Pracy, nr KRAZ: 8448\" (registered employment agency).",
+      "basisPl": "Ogłoszenia podają firmę jako „Agencja Pracy, nr KRAZ: 8448” (zarejestrowana agencja zatrudnienia)."
     },
     {
       "id": "b2b-net",
       "name": "B2B.net",
       "aliases": ["B2Bnetwork"],
       "category": "it-contracting",
-      "basis": "IT outsourcing: IT specialists working on client projects (self-described)."
+      "basis": "IT outsourcing: IT specialists working on client projects (self-described).",
+      "basisPl": "Outsourcing IT: specjaliści IT pracujący przy projektach klientów (opis własny)."
     },
     {
       "id": "capgemini",
       "name": "Capgemini",
       "category": "it-services-vendor",
-      "basis": "Global IT services / consulting vendor."
+      "basis": "Global IT services / consulting vendor.",
+      "basisPl": "Globalny dostawca usług IT i doradztwa."
     },
     {
       "id": "codetalent",
       "name": "CodeTalent",
       "category": "it-contracting",
       "basis": "Describes itself as a technology outsourcing partner; its website is titled \"Rekrutacje IT\" (IT recruitment).",
+      "basisPl": "Przedstawia się jako technologiczny partner outsourcingowy; jej strona nosi tytuł „Rekrutacje IT”.",
       "source": "https://justjoin.it/brands/story/codetalent"
     },
     {
       "id": "cognizant",
       "name": "Cognizant",
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "computer-futures",
       "name": "Computer Futures",
       "category": "staffing-agency",
-      "basis": "IT recruitment and contractor staffing brand of SThree (self-described)."
+      "basis": "IT recruitment and contractor staffing brand of SThree (self-described).",
+      "basisPl": "Marka SThree zajmująca się rekrutacją IT i zatrudnianiem kontraktorów (opis własny)."
     },
     {
       "id": "connectis",
       "name": "Connectis",
       "category": "it-contracting",
-      "basis": "IT outsourcing: matches IT experts to client projects (self-described)."
+      "basis": "IT outsourcing: matches IT experts to client projects (self-described).",
+      "basisPl": "Outsourcing IT: dopasowuje ekspertów IT do projektów klientów (opis własny)."
     },
     {
       "id": "crestt",
       "name": "Crestt",
       "category": "it-contracting",
-      "basis": "IT outsourcing and recruitment (self-described on company website)."
+      "basis": "IT outsourcing and recruitment (self-described on company website).",
+      "basisPl": "Outsourcing IT i rekrutacja (opis własny na stronie firmy)."
     },
     {
       "id": "cyclad",
       "name": "Cyclad",
       "category": "it-contracting",
-      "basis": "IT recruitment and outsourcing (self-described on company website)."
+      "basis": "IT recruitment and outsourcing (self-described on company website).",
+      "basisPl": "Rekrutacja i outsourcing IT (opis własny na stronie firmy)."
     },
     {
       "id": "dev4hire",
       "name": "Dev4Hire",
       "category": "it-contracting",
-      "basis": "The company name states that it provides developers for hire (self-declared name)."
+      "basis": "The company name states that it provides developers for hire (self-declared name).",
+      "basisPl": "Nazwa firmy wskazuje, że udostępnia programistów do wynajęcia (nazwa nadana przez firmę)."
     },
     {
       "id": "devire",
       "name": "Devire",
       "category": "staffing-agency",
-      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website).",
+      "basisPl": "Rekrutacja oraz kontraktowanie i outsourcing specjalistów IT (opis własny na stronie firmy)."
     },
     {
       "id": "edge-one-solutions",
@@ -140,6 +160,7 @@
       "aliases": ["Edge1s"],
       "category": "it-contracting",
       "basis": "IT outsourcing, staff augmentation and dedicated development teams (self-described).",
+      "basisPl": "Outsourcing IT, staff augmentation i dedykowane zespoły programistów (opis własny).",
       "source": "https://edge1s.com/"
     },
     {
@@ -147,53 +168,61 @@
       "name": "emagine",
       "aliases": ["emagine Consulting"],
       "category": "it-contracting",
-      "basis": "Consultant brokerage: network of independent IT consultants placed at clients (self-described)."
+      "basis": "Consultant brokerage: network of independent IT consultants placed at clients (self-described).",
+      "basisPl": "Pośrednictwo konsultantów: sieć niezależnych konsultantów IT kierowanych do klientów (opis własny)."
     },
     {
       "id": "epam",
       "name": "EPAM Systems",
       "aliases": ["EPAM"],
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "ework",
       "name": "Ework Group",
       "aliases": ["Ework"],
       "category": "it-contracting",
-      "basis": "Consultant brokerage: supplies independent consultants to clients (self-described)."
+      "basis": "Consultant brokerage: supplies independent consultants to clients (self-described).",
+      "basisPl": "Pośrednictwo konsultantów: dostarcza klientom niezależnych konsultantów (opis własny)."
     },
     {
       "id": "experis",
       "name": "Experis",
       "aliases": ["Experis Manpower Group"],
       "category": "staffing-agency",
-      "basis": "IT recruitment and contracting brand of ManpowerGroup (self-described)."
+      "basis": "IT recruitment and contracting brand of ManpowerGroup (self-described).",
+      "basisPl": "Marka ManpowerGroup zajmująca się rekrutacją IT i kontraktowaniem (opis własny)."
     },
     {
       "id": "gi-group",
       "name": "Gi Group",
       "category": "staffing-agency",
-      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna, pośrednictwa i pracy tymczasowej (opis własny na stronie firmy)."
     },
     {
       "id": "globallogic",
       "name": "GlobalLogic",
       "category": "it-services-vendor",
-      "basis": "Global IT services / engineering outsourcing vendor."
+      "basis": "Global IT services / engineering outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu inżynieryjnego."
     },
     {
       "id": "grafton",
       "name": "Grafton Recruitment",
       "aliases": ["Grafton"],
       "category": "staffing-agency",
-      "basis": "Recruitment / staffing agency (self-described on company website)."
+      "basis": "Recruitment / staffing agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna i pośrednictwa pracy (opis własny na stronie firmy)."
     },
     {
       "id": "harvey-nash",
       "name": "Harvey Nash",
       "category": "staffing-agency",
       "basis": "Recruitment and IT contracting / staffing company (self-described on company website).",
+      "basisPl": "Rekrutacja oraz kontraktowanie i outsourcing specjalistów IT (opis własny na stronie firmy).",
       "aliases": ["Harvey Nash Technology"]
     },
     {
@@ -201,46 +230,53 @@
       "name": "Hays",
       "aliases": ["Hays IT"],
       "category": "staffing-agency",
-      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website).",
+      "basisPl": "Rekrutacja oraz kontraktowanie i outsourcing specjalistów IT (opis własny na stronie firmy)."
     },
     {
       "id": "hcltech",
       "name": "HCLTech",
       "aliases": ["HCL Technologies"],
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "hrk",
       "name": "HRK",
       "aliases": ["HRK ICT"],
       "category": "staffing-agency",
-      "basis": "Recruitment / staffing agency (self-described on company website)."
+      "basis": "Recruitment / staffing agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna i pośrednictwa pracy (opis własny na stronie firmy)."
     },
     {
       "id": "in4ge",
       "name": "in4ge",
       "category": "it-contracting",
       "basis": "Its job listings recruit for clients (\"Dla naszego klienta z sektora finansowego poszukujemy…\"), 3 of 3 sampled listings, checked 2026-12-16.",
+      "basisPl": "Jej ogłoszenia rekrutują dla klientów („Dla naszego klienta z sektora finansowego poszukujemy…”), 3 z 3 sprawdzonych ogłoszeń, stan na 2026-12-16.",
       "source": "https://justjoin.it/job-offer/in4ge-sp-z-o-o--expert-treasury-integration-warszawa-erp"
     },
     {
       "id": "inergy",
       "name": "Inergy",
       "category": "it-contracting",
-      "basis": "IT outsourcing and recruitment (self-described on company website)."
+      "basis": "IT outsourcing and recruitment (self-described on company website).",
+      "basisPl": "Outsourcing IT i rekrutacja (opis własny na stronie firmy)."
     },
     {
       "id": "infoplus-technologies",
       "name": "Infoplus Technologies",
       "category": "it-contracting",
-      "basis": "IT staffing and consulting (self-described on company website)."
+      "basis": "IT staffing and consulting (self-described on company website).",
+      "basisPl": "Zatrudnianie specjalistów IT i doradztwo (opis własny na stronie firmy)."
     },
     {
       "id": "infosys",
       "name": "Infosys",
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "it-connect",
@@ -248,78 +284,90 @@
       "aliases": ["ITConnect"],
       "category": "it-contracting",
       "basis": "Outsourcing and recruitment company providing consultants for short- and long-term client projects (self-described).",
+      "basisPl": "Firma outsourcingowo-rekrutacyjna, dostarczająca konsultantów do krótko- i długoterminowych projektów klientów (opis własny).",
       "source": "https://itconnect.pl/"
     },
     {
       "id": "it-kontrakt",
       "name": "IT Kontrakt",
       "category": "it-contracting",
-      "basis": "IT outsourcing / contracting (self-described on company website)."
+      "basis": "IT outsourcing / contracting (self-described on company website).",
+      "basisPl": "Outsourcing i kontraktowanie specjalistów IT (opis własny na stronie firmy)."
     },
     {
       "id": "itds",
       "name": "ITDS",
       "category": "it-contracting",
-      "basis": "IT outsourcing / specialists for client projects (self-described on company website)."
+      "basis": "IT outsourcing / specialists for client projects (self-described on company website).",
+      "basisPl": "Outsourcing IT: specjaliści do projektów klientów (opis własny na stronie firmy)."
     },
     {
       "id": "itfs",
       "name": "ITFS",
       "category": "it-contracting",
       "basis": "IT outsourcing, IT staff outsourcing and recruitment of IT specialists (company profiles on LinkedIn and DesignRush).",
+      "basisPl": "Outsourcing IT, outsourcing specjalistów IT i ich rekrutacja (profile firmy na LinkedInie i DesignRush).",
       "source": "https://www.designrush.com/agency/profile/itfs"
     },
     {
       "id": "jit-team",
       "name": "Jit Team",
       "category": "it-contracting",
-      "basis": "IT outsourcing / team augmentation (self-described on company website)."
+      "basis": "IT outsourcing / team augmentation (self-described on company website).",
+      "basisPl": "Outsourcing IT i rozszerzanie zespołów klientów (opis własny na stronie firmy)."
     },
     {
       "id": "kubo",
       "name": "KUBO",
       "category": "it-contracting",
       "basis": "Recruitment, IT and engineering outsourcing, and team leasing (self-described).",
+      "basisPl": "Rekrutacja, outsourcing IT i inżynierii oraz leasing zespołów (opis własny).",
       "source": "https://spcc.pl/?p=37238"
     },
     {
       "id": "link-group",
       "name": "Link Group",
       "category": "it-contracting",
-      "basis": "IT outsourcing company (self-described)."
+      "basis": "IT outsourcing company (self-described).",
+      "basisPl": "Firma outsourcingu IT (opis własny)."
     },
     {
       "id": "luxoft",
       "name": "Luxoft",
       "aliases": ["Luxoft DXC"],
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor (part of DXC Technology)."
+      "basis": "Global IT services / outsourcing vendor (part of DXC Technology).",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu (część DXC Technology)."
     },
     {
       "id": "manpowergroup",
       "name": "ManpowerGroup",
       "aliases": ["Manpower"],
       "category": "staffing-agency",
-      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna, pośrednictwa i pracy tymczasowej (opis własny na stronie firmy)."
     },
     {
       "id": "michael-page",
       "name": "Michael Page",
       "aliases": ["PageGroup", "Page Personnel"],
       "category": "staffing-agency",
-      "basis": "Recruitment / staffing agency (self-described on company website)."
+      "basis": "Recruitment / staffing agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna i pośrednictwa pracy (opis własny na stronie firmy)."
     },
     {
       "id": "mindbox",
       "name": "Mindbox",
       "category": "it-contracting",
-      "basis": "IT outsourcing / talent network giving clients access to specialists (self-described)."
+      "basis": "IT outsourcing / talent network giving clients access to specialists (self-described).",
+      "basisPl": "Outsourcing IT i sieć specjalistów udostępnianych klientom (opis własny)."
     },
     {
       "id": "moondigo",
       "name": "Moondigo",
       "category": "it-contracting",
       "basis": "IT outsourcing and nearshoring, including leasing of IT leaders (\"Lease a leader\") (self-described).",
+      "basisPl": "Outsourcing i nearshoring IT, w tym leasing liderów IT („Lease a leader”) (opis własny).",
       "source": "https://moondigo.com/"
     },
     {
@@ -327,6 +375,7 @@
       "name": "Nexio Management",
       "category": "it-contracting",
       "basis": "IT managed services and IT staff augmentation company (company profile on The Manifest).",
+      "basisPl": "Usługi zarządzane IT i staff augmentation (profil firmy w The Manifest).",
       "source": "https://themanifest.com/company/nexio-management"
     },
     {
@@ -334,19 +383,22 @@
       "name": "Next Technology Professionals",
       "aliases": ["NTP"],
       "category": "staffing-agency",
-      "basis": "IT recruitment and outsourcing company (self-described on company website)."
+      "basis": "IT recruitment and outsourcing company (self-described on company website).",
+      "basisPl": "Firma rekrutacji i outsourcingu IT (opis własny na stronie firmy)."
     },
     {
       "id": "ntt-data",
       "name": "NTT DATA",
       "category": "it-services-vendor",
-      "basis": "Global IT services / consulting vendor."
+      "basis": "Global IT services / consulting vendor.",
+      "basisPl": "Globalny dostawca usług IT i doradztwa."
     },
     {
       "id": "optiveum",
       "name": "Optiveum",
       "category": "it-contracting",
       "basis": "IT recruitment and outsourcing consultancy; about 80% of its IT services are staff augmentation (company profile on GoodFirms).",
+      "basisPl": "Rekrutacja i outsourcing IT; około 80% jej usług IT to staff augmentation (profil firmy w GoodFirms).",
       "source": "https://www.goodfirms.co/company/optiveum"
     },
     {
@@ -354,13 +406,15 @@
       "name": "P&P Solutions",
       "category": "it-contracting",
       "basis": "Staff augmentation (team extension, body leasing / team leasing) and HR outsourcing (company profiles on Clutch and DesignRush).",
+      "basisPl": "Staff augmentation (rozszerzanie zespołów, body leasing i team leasing) oraz outsourcing HR (profile firmy na Clutch i DesignRush).",
       "source": "https://clutch.co/profile/pp-solutions-sp-z-oo"
     },
     {
       "id": "prodata-consult",
       "name": "ProData Consult",
       "category": "it-contracting",
-      "basis": "IT consultant brokerage (self-described on company website)."
+      "basis": "IT consultant brokerage (self-described on company website).",
+      "basisPl": "Pośrednictwo konsultantów IT (opis własny na stronie firmy)."
     },
     {
       "id": "qtalents",
@@ -368,97 +422,112 @@
       "aliases": ["QTalents.ai - QRQS.eu PSA", "QTalents"],
       "category": "it-contracting",
       "basis": "Runs a pool of IT specialists (\"Dołącz do puli\", \"sieci specjalistów\") assigned to client projects with an agreed scope and budget, on B2B invoices (self-described).",
+      "basisPl": "Prowadzi pulę specjalistów IT („Dołącz do puli”, „sieci specjalistów”) kierowanych do projektów klientów o uzgodnionym zakresie i budżecie, na fakturę B2B (opis własny).",
       "source": "https://qtalents.ai/talents"
     },
     {
       "id": "randstad",
       "name": "Randstad",
       "category": "staffing-agency",
-      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website)."
+      "basis": "Staffing, recruitment and temporary-work agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna, pośrednictwa i pracy tymczasowej (opis własny na stronie firmy)."
     },
     {
       "id": "rits",
       "name": "RITS",
       "aliases": ["RITS Professional Services"],
       "category": "it-contracting",
-      "basis": "IT outsourcing / professional services (self-described on company website)."
+      "basis": "IT outsourcing / professional services (self-described on company website).",
+      "basisPl": "Outsourcing IT i usługi specjalistów (opis własny na stronie firmy)."
     },
     {
       "id": "robert-walters",
       "name": "Robert Walters",
       "category": "staffing-agency",
-      "basis": "Recruitment / staffing agency (self-described on company website)."
+      "basis": "Recruitment / staffing agency (self-described on company website).",
+      "basisPl": "Agencja rekrutacyjna i pośrednictwa pracy (opis własny na stronie firmy)."
     },
     {
       "id": "scalo",
       "name": "Scalo",
       "aliases": ["NBC IT Outsourcing"],
       "category": "it-contracting",
-      "basis": "IT outsourcing / team augmentation; formerly NBC IT Outsourcing (self-described)."
+      "basis": "IT outsourcing / team augmentation; formerly NBC IT Outsourcing (self-described).",
+      "basisPl": "Outsourcing IT i rozszerzanie zespołów klientów; dawniej NBC IT Outsourcing (opis własny)."
     },
     {
       "id": "sii",
       "name": "Sii",
       "category": "it-contracting",
-      "basis": "IT and engineering consulting & outsourcing services (self-described on company website)."
+      "basis": "IT and engineering consulting & outsourcing services (self-described on company website).",
+      "basisPl": "Doradztwo oraz outsourcing w obszarze IT i inżynierii (opis własny na stronie firmy)."
     },
     {
       "id": "softserve",
       "name": "SoftServe",
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "softwarely",
       "name": "Softwarely",
       "category": "it-contracting",
       "basis": "Offers a \"Body Leasing\" service: specialists contracted through the company and billed by hours worked (self-described).",
+      "basisPl": "Oferuje usługę „Body Leasing”: specjaliści zatrudnieni przez firmę i rozliczani za przepracowane godziny (opis własny).",
       "source": "https://softwarely.pl/"
     },
     {
       "id": "square-one-resources",
       "name": "Square One Resources",
       "category": "staffing-agency",
-      "basis": "Recruitment and IT contracting / staffing company (self-described on company website)."
+      "basis": "Recruitment and IT contracting / staffing company (self-described on company website).",
+      "basisPl": "Rekrutacja oraz kontraktowanie i outsourcing specjalistów IT (opis własny na stronie firmy)."
     },
     {
       "id": "tcs",
       "name": "Tata Consultancy Services",
       "aliases": ["TCS", "TATA CONSULTANCY SERVICES LIMITED S.A. ODDZIAŁ W POLSCE"],
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "team-connect",
       "name": "Team Connect",
       "category": "it-contracting",
       "basis": "Its job listings recruit for clients (\"Dla jednego z naszych klientów z branży bankowej poszukujemy…\"), 2 of 3 sampled listings, checked 2026-12-16.",
+      "basisPl": "Jej ogłoszenia rekrutują dla klientów („Dla jednego z naszych klientów z branży bankowej poszukujemy…”), 2 z 3 sprawdzonych ogłoszeń, stan na 2026-12-16.",
       "source": "https://justjoin.it/job-offer/team-connect-full-stack-developer-net-angular--wroclaw-net"
     },
     {
       "id": "teamquest",
       "name": "TeamQuest",
       "category": "it-contracting",
-      "basis": "IT outsourcing / staff augmentation (self-described on company website)."
+      "basis": "IT outsourcing / staff augmentation (self-described on company website).",
+      "basisPl": "Outsourcing IT i staff augmentation (opis własny na stronie firmy)."
     },
     {
       "id": "tqlo",
       "name": "TQLO",
       "category": "staffing-agency",
       "basis": "Its job listings state \"Agencja Zatrudnienia (nr KRAZ 33580)\", checked 2026-12-16.",
+      "basisPl": "Jej ogłoszenia podają „Agencja Zatrudnienia (nr KRAZ 33580)”, stan na 2026-12-16.",
       "source": "https://justjoin.it/job-offer/tqlo-sp-z-o-o--devops-engineer-aws-warszawa-devops-8f48745a"
     },
     {
       "id": "upvanta",
       "name": "Upvanta",
       "category": "it-contracting",
-      "basis": "IT outsourcing and recruitment (self-described on company website)."
+      "basis": "IT outsourcing and recruitment (self-described on company website).",
+      "basisPl": "Outsourcing IT i rekrutacja (opis własny na stronie firmy)."
     },
     {
       "id": "wipro",
       "name": "Wipro",
       "category": "it-services-vendor",
-      "basis": "Global IT services / outsourcing vendor."
+      "basis": "Global IT services / outsourcing vendor.",
+      "basisPl": "Globalny dostawca usług IT i outsourcingu."
     },
     {
       "id": "your-iteams",
@@ -466,6 +535,7 @@
       "aliases": ["YourITeams"],
       "category": "it-contracting",
       "basis": "IT outsourcing and \"Team as a Service\": supplies IT experts who join the client's team (self-described).",
+      "basisPl": "Outsourcing IT i „Team as a Service”: dostarcza ekspertów IT, którzy dołączają do zespołu klienta (opis własny).",
       "source": "https://youriteams.com/"
     }
   ]

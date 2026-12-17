@@ -115,7 +115,11 @@ export async function mountOptions(deps: OptionsDeps): Promise<void> {
         ' ',
         h('span', { class: 'chip' }, t(`category.${entry.category}` as MessageKey)),
       ),
-      h('span', { class: 'basis muted' }, `${t('options.defaults.basis')}: ${entry.basis}`),
+      h(
+        'span',
+        { class: 'basis muted' },
+        `${t('options.defaults.basis')}: ${(translator.locale === 'pl' && entry.basisPl) || entry.basis}`,
+      ),
       h(
         'button',
         {

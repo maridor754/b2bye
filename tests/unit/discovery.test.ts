@@ -92,6 +92,9 @@ describe('discoverCandidates', () => {
     expect(candidates[2]!.entry.basis).toBe(
       'Self-declared in the company name shown on nofluffjobs ("Zeta Staffing"); matched "Staffing". Auto-discovered 2026-12-16.',
     );
+    expect(candidates[2]!.entry.basisPl).toBe(
+      'Wynika z nazwy firmy podanej na nofluffjobs („Zeta Staffing”); dopasowano „Staffing”. Wykryto automatycznie 2026-12-16.',
+    );
     expect(run()).toEqual(candidates);
     expect(discoverCandidates([], list, none, '2026-12-16')).toEqual([]);
   });
