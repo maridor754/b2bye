@@ -40,7 +40,7 @@ const TITLE =
 export function parseTitle(title: string): Title | null {
   const groups = TITLE.exec(title.trim())?.groups;
   const { type, scope, breaking, description } = groups ?? {};
-  if (type === undefined || description === undefined || !(type in TYPES)) return null;
+  if (type === undefined || description === undefined || !Object.hasOwn(TYPES, type)) return null;
   return { type, ...(scope ? { scope } : {}), breaking: breaking === '!', description };
 }
 
