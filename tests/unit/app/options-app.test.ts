@@ -14,7 +14,13 @@ describe('options page', () => {
       ...testList,
       entries: [
         ...testList.entries,
-        { ...testList.entries[0]!, id: 'alias', name: 'Zeta', aliases: ['Omega Staffing'] },
+        {
+          ...testList.entries[0]!,
+          id: 'alias',
+          name: 'Zeta',
+          aliases: ['Omega Staffing'],
+          basisPl: 'Wpis testowy.',
+        },
       ],
     };
     await mountOptions({
@@ -96,6 +102,18 @@ describe('options page', () => {
     });
     expect(byId('version').textContent).toBe('Wersja 9.9.9');
     expect(byId<HTMLSelectElement>('language').value).toBe('pl');
+  });
+
+  it('shows the basis in the interface language, falling back to English', async () => {
+    const basisOf = (name: string) =>
+      [...document.querySelectorAll('.entry')]
+        .find((e) => e.querySelector('.name')?.textContent === name)
+        ?.querySelector('.basis')?.textContent;
+    expect(basisOf('Zeta')).toBe('Basis: Test fixture entry.');
+    change(byId('language'), 'pl');
+    await flush();
+    expect(basisOf('Zeta')).toBe('Podstawa: Wpis testowy.');
+    expect(basisOf('Body Lease')).toBe('Podstawa: Test fixture entry.');
   });
 
   it('exports and imports backups', async () => {

@@ -21,6 +21,7 @@
           "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
           "category": { "enum": ["staffing-agency", "it-contracting", "it-services-vendor"] },
           "basis": { "type": "string", "minLength": 10 },
+          "basisPl": { "type": "string", "minLength": 10 },
           "source": { "type": "string", "pattern": "^https://" }
         }
       }

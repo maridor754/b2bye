@@ -23,10 +23,12 @@ describe('lists/default.json', () => {
       expect(CATEGORY_IDS).toContain(entry.category);
       expect(entry.name.trim()).toBe(entry.name);
       expect(entry.basis.length).toBeGreaterThanOrEqual(10);
+      // The Polish interface shows basisPl: every curated entry needs one.
+      expect(entry.basisPl?.length ?? 0, `${entry.id} has no basisPl`).toBeGreaterThanOrEqual(10);
       if (entry.source !== undefined) expect(entry.source).toMatch(/^https:\/\/\S+$/);
       expect(
         Object.keys(entry).every((k) =>
-          ['id', 'name', 'aliases', 'category', 'basis', 'source'].includes(k),
+          ['id', 'name', 'aliases', 'category', 'basis', 'basisPl', 'source'].includes(k),
         ),
       ).toBe(true);
     }
@@ -55,7 +57,7 @@ describe('lists/default.json', () => {
     const banned =
       /\b(?:scam|fraud|oszu|janusz|jebal|kurw|chuj|pijawk|leech|parasit|pasożyt|shady|crap|syf|złodzie|thie(?:f|ves))/i;
     for (const entry of list.entries) {
-      expect(`${entry.name} ${entry.basis}`, entry.id).not.toMatch(banned);
+      expect(`${entry.name} ${entry.basis} ${entry.basisPl}`, entry.id).not.toMatch(banned);
     }
   });
 });

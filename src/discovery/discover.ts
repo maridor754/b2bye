@@ -68,6 +68,7 @@ export function discoverCandidates(
           name,
           category: detector.category,
           basis: `Self-declared in the company name shown on ${site} ("${company}"); matched "${evidence}". Auto-discovered ${today}.`,
+          basisPl: `Wynika z nazwy firmy podanej na ${site} („${company}”); dopasowano „${evidence}”. Wykryto automatycznie ${today}.`,
         },
         detector: detector.id,
         evidence,

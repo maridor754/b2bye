@@ -14,7 +14,7 @@ export const pl: Messages = {
   'popup.unsupported': 'B2Bye działa tylko na obsługiwanych portalach z ofertami.',
   'popup.siteOff': 'Wyłączone na tej stronie',
   'popup.hiddenOffers': 'Ukryte oferty',
-  'popup.companies': 'Firmy',
+  'popup.companies': 'Kwitek dostały firmy',
   'popup.lifetime': 'Pożegnane, łącznie',
   'popup.nothingHidden': 'Nic tu nie ukryto. Czysto!',
   'popup.addPlaceholder': 'Nazwa firmy…',
