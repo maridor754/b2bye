@@ -96,6 +96,10 @@ export function mergeIntoList(
 }
 
 /** Markdown body for the pull request that proposes the candidates. */
+/** Makes scraped text safe inside a markdown table cell: no breaking pipes, escapes or newlines. */
+export const tableCell = (text: string): string =>
+  text.replace(/[\\|`*_[\]<>]/g, '\\$&').replace(/\s+/g, ' ');
+
 export function renderReport(
   candidates: readonly Candidate[],
   scanned: Record<string, number>,
@@ -111,7 +115,7 @@ export function renderReport(
     '| --- | --- | --- | --- | --- |',
     ...candidates.map(
       (c) =>
-        `| ${c.entry.name} | \`${c.entry.category}\` | ${c.seenAs.replace(/\|/g, '\\|')} | ${c.site} | ${c.detector}: \`${c.evidence}\` |`,
+        `| ${tableCell(c.entry.name)} | \`${c.entry.category}\` | ${tableCell(c.seenAs)} | ${c.site} | ${c.detector}: ${tableCell(c.evidence)} |`,
     ),
     '',
     '### Offers scanned',

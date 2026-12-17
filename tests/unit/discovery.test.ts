@@ -9,6 +9,7 @@ import {
   mergeIntoList,
   renderReport,
   slug,
+  tableCell,
 } from '../../src/discovery/discover';
 import { testList } from './helpers';
 
@@ -111,7 +112,10 @@ describe('discoverCandidates', () => {
       justjoinit: 50,
     });
     expect(report).toContain(
-      '| Alpha IT Outsourcing | `it-contracting` | A \\| B | nofluffjobs | contracting-name: `Outsourcing` |',
+      '| Alpha IT Outsourcing | `it-contracting` | A \\| B | nofluffjobs | contracting-name: Outsourcing |',
+    );
+    expect(tableCell('a\\|b `c` *d*_e_ [f] <g>\nh')).toBe(
+      'a\\\\\\|b \\`c\\` \\*d\\*\\_e\\_ \\[f\\] \\<g\\> h',
     );
     expect(report).toContain('- justjoinit: 50');
   });
