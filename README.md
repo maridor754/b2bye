@@ -14,6 +14,7 @@ staffing agencies, so you only see companies that hire for themselves.</p>
   <a href="https://scorecard.dev/viewer/?uri=github.com/maridor754/b2bye"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/maridor754/b2bye/badge"></a>
   <img alt="Coverage 100%" src="https://img.shields.io/badge/coverage-100%25-2f6b3a">
   <img alt="Licence: PolyForm Noncommercial" src="https://img.shields.io/badge/licence-PolyForm%20NC-b3261e">
+  <a href="https://github.com/sponsors/maridor754"><img alt="Sponsor" src="https://img.shields.io/badge/sponsor-%E2%99%A5-b3261e"></a>
 </p>
 
 ```text
@@ -150,6 +151,14 @@ firm body leasingowych, pośredników kontraktorów IT i agencji rekrutacyjnych.
 na karcie oferty ukrywa wszystkie oferty danej firmy, a lista domyślna jest kuratorowana według
 [jawnych kryteriów](lists/README.md). Interfejs jest po angielsku i po polsku. Błędny wpis na liście?
 [Zgłoś poprawkę](https://github.com/maridor754/b2bye/issues/new?template=list-correction.yml).
+B2Bye jest darmowe i bez reklam. Jeśli Ci się przydaje, możesz
+[wesprzeć projekt](https://github.com/sponsors/maridor754).
+
+## Support the project
+
+B2Bye is free, with no ads, no tracking and no paid tier. If it saves you time, you can support
+its development through [GitHub Sponsors](https://github.com/sponsors/maridor754), once or
+monthly. Reporting a missing agency or a wrong entry helps just as much.
 
 ## Licence
 
